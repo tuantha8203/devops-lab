@@ -6,10 +6,10 @@
 
 ## Làm gì
 
-- [ ] Tạo repo `devops-lab` ở chế độ public, để GitHub Actions và GHCR miễn phí
-- [ ] Tạo hai thư mục service, mỗi thư mục là một project Node.js 24 + TypeScript 6.0 riêng
-- [ ] Thêm `.gitignore` có `node_modules`, `dist`, `.env`
-- [ ] Viết README ngắn: dự án là gì, có những service nào
+- [x] Tạo repo `devops-lab` ở chế độ public, để GitHub Actions và GHCR miễn phí
+- [x] Tạo hai thư mục service, mỗi thư mục là một project Node.js 24 + TypeScript 6.0 riêng
+- [x] Thêm `.gitignore` có `node_modules`, `dist`, `.env`
+- [x] Viết README ngắn: dự án là gì, có những service nào
 
 ## File tạo hoặc sửa
 
@@ -17,8 +17,8 @@
 
 ## Xong khi
 
-- [ ] Clone lại repo ở thư mục khác, `npm ci` trong từng service chạy được
-- [ ] Tạo thử file `.env`, `git status` không thấy file đó
+- [x] Clone lại repo ở thư mục khác, `npm ci` trong từng service chạy được
+- [x] Tạo thử file `.env`, `git status` không thấy file đó
 
 **Commit:** `chore: khởi tạo repo devops-lab`
 

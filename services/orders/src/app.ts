@@ -156,7 +156,7 @@ export function buildApp(config: Config): FastifyInstance {
 
   app.get<{ Params: { id: string } }>("/orders/:id", { schema: { params: orderIdSchema } }, async (request, reply) => {
     const order = await db.getOrder(request.params.id);
-    return order ?? reply.code(404).send({ error: "order_not_found", message: "Không tìm thấy đơn" });
+    return order ?? reply.code(404).send({ error: "order_not_found", message: "Không tìm thấy đơn hàng" });
   });
 
   app.get<{ Params: { id: string } }>(
@@ -164,7 +164,7 @@ export function buildApp(config: Config): FastifyInstance {
     { schema: { params: orderIdSchema } },
     async (request, reply) => {
       const order = await db.getOrder(request.params.id);
-      if (!order) return reply.code(404).send({ error: "order_not_found", message: "Không tìm thấy đơn" });
+      if (!order) return reply.code(404).send({ error: "order_not_found", message: "Không tìm thấy đơn hàng" });
       if (order.status !== "paid") {
         return reply.code(409).send({ error: "order_not_paid", message: "Đơn chưa thanh toán nên chưa có biên lai" });
       }

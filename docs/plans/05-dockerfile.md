@@ -6,10 +6,10 @@
 
 ## Làm gì
 
-- [ ] Viết multi-stage build, chép file khai báo thư viện trước, source code sau
-- [ ] Chọn base image nhỏ, stage cuối chỉ có thứ cần để chạy
-- [ ] Dùng `USER` với UID dạng số, `CMD` dạng exec form
-- [ ] Thêm `.dockerignore` để `.env` không lọt vào image
+- [x] Viết multi-stage build, chép file khai báo thư viện trước, source code sau
+- [x] Chọn base image nhỏ, stage cuối chỉ có thứ cần để chạy
+- [x] Dùng `USER` với UID dạng số, `CMD` dạng exec form
+- [x] Thêm `.dockerignore` để `.env` không lọt vào image
 
 ## File tạo hoặc sửa
 
@@ -17,9 +17,9 @@
 
 ## Xong khi
 
-- [ ] `docker exec <container> id` ra user thường, không phải `root`
-- [ ] `docker stop` xong dưới 2 giây, exit code 0
-- [ ] Sửa một dòng code rồi build lại: bước cài thư viện được lấy từ cache
+- [x] `docker exec <container> id` ra user thường, không phải `root`
+- [x] `docker stop` xong dưới 2 giây, exit code 0
+- [x] Sửa một dòng code rồi build lại: bước cài thư viện được lấy từ cache
 
 **Commit:** `build: thêm Dockerfile cho orders và payments`
 

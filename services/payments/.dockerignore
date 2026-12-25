@@ -1,0 +1,7 @@
+# Chỉ cho vào đúng những gì Dockerfile cần, mọi thứ khác (.env, node_modules...) đều bị chặn
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.build.json
+!src

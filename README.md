@@ -76,6 +76,17 @@ export TEST_DATABASE_URL=postgres://app:app@localhost:5432/app
 npm test
 ```
 
+## Build image
+
+```bash
+docker build -t devops-lab-payments services/payments
+docker build -t devops-lab-orders services/orders
+
+docker run --rm -p 127.0.0.1:8081:8081 devops-lab-payments
+```
+
+Migration chạy bằng chính image của `orders`, với lệnh `node dist/migrate.js`.
+
 ## Biến môi trường
 
 Service chỉ đọc biến môi trường được truyền vào, không tự đọc file `.env`. Cả hai service đều có `LOG_LEVEL`, mặc định `info`; đặt `debug` để thấy cả log của health check.

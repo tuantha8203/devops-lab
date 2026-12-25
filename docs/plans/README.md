@@ -54,7 +54,7 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 
 | Xong | Plan | Kết quả |
 | --- | --- | --- |
-| ☐ | [05. Dockerfile](05-dockerfile.md) | Mỗi service build ra một image nhỏ, không chạy bằng root. |
+| ✅ | [05. Dockerfile](05-dockerfile.md) | Mỗi service build ra một image nhỏ, không chạy bằng root. |
 | ☐ | [06. Docker Compose](06-compose.md) | Một lệnh chạy đủ `orders`, `payments` và PostgreSQL. Đây là môi trường local. |
 
 ### Phần 3. CI với GitHub Actions

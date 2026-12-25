@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://www.schemastore.org/kind-cluster.json
+# Cluster "prod" chạy trên máy, mỗi node là một container Docker:
+# kind create cluster --config infra/kind/cluster.yaml --wait 3m
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: devops-lab
+nodes:
+  # Ghim phiên bản Kubernetes theo digest. Cả 3 node phải dùng cùng một image.
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+    # Đường vào từ máy: localhost:80 -> cổng 30080 của node -> Gateway (plan 12).
+    # Chỉ khai báo được lúc tạo cluster, muốn đổi thì phải xóa đi tạo lại.
+    extraPortMappings:
+      - hostPort: 80
+        containerPort: 30080
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5

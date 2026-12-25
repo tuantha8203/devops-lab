@@ -1,34 +1,26 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: payments
-  namespace: shop-prod
-data:
-  LOG_LEVEL: info
-  PARTNER_DELAY_MS: "0"
-  PARTNER_ERROR_RATE: "0"
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: payments
-  namespace: shop-prod
+  name: {{ .Release.Name }}
 spec:
-  replicas: 2
+  replicas: {{ .Values.replicas }}
   selector:
     matchLabels:
-      app: payments
+      app: {{ .Release.Name }}
   template:
     metadata:
       labels:
-        app: payments
+        app: {{ .Release.Name }}
+      annotations:
+        # Đổi ConfigMap thì chuỗi này đổi theo, nhờ vậy pod được tạo lại để đọc cấu hình mới.
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
       containers:
-        - name: payments
-          image: ghcr.io/tuantha8203/devops-lab-payments:b2f2000564d2f337cec1c819ff1f426a56539533
+        - name: {{ .Release.Name }}
+          image: {{ .Values.image.repository }}:{{ required "thiếu image.tag" .Values.image.tag }}
           ports:
             - name: http
-              containerPort: 8081
+              containerPort: {{ .Values.port }}
           # Khởi động xong chưa? Cho tối đa 60 giây (30 lần x 2 giây).
           # Hai probe dưới chỉ bắt đầu chạy khi probe này đã qua.
           startupProbe:
@@ -46,6 +38,7 @@ spec:
             timeoutSeconds: 2
             failureThreshold: 3
           # Thất bại thì ngừng nhận request, KHÔNG khởi động lại.
+          # orders kiểm tra database tối đa 2 giây, nên ở đây phải chờ lâu hơn.
           readinessProbe:
             httpGet:
               path: /health/ready
@@ -59,26 +52,11 @@ spec:
               sleep:
                 seconds: 5
           resources:
-            # requests: phần được giữ chỗ khi xếp pod vào node.
-            requests:
-              cpu: 100m
-              memory: 128Mi
-            # limits: quá CPU thì bị chạy chậm lại, quá bộ nhớ thì bị giết (OOMKilled).
-            limits:
-              cpu: 500m
-              memory: 256Mi
+            {{- toYaml .Values.resources | nindent 12 }}
           envFrom:
             - configMapRef:
-                name: payments
----
-# Địa chỉ ổn định đứng trước các pod: orders gọi http://payments:8081
-apiVersion: v1
-kind: Service
-metadata:
-  name: payments
-  namespace: shop-prod
-spec:
-  selector:
-    app: payments
-  ports:
-    - port: 8081
+                name: {{ .Release.Name }}
+          {{- with .Values.env }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}

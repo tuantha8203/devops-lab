@@ -77,7 +77,7 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 
 | Xong | Plan | Kết quả |
 | --- | --- | --- |
-| ☐ | [13. Gom manifest thành Helm chart](13-helm.md) | Một chart dùng cho cả hai service, không phải chép manifest. |
+| ✅ | [13. Gom manifest thành Helm chart](13-helm.md) | Một chart dùng cho cả hai service, không phải chép manifest. |
 
 ### Phần 6. CD với GitOps
 

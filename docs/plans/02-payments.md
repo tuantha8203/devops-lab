@@ -6,11 +6,11 @@
 
 ## Làm gì
 
-- [ ] `POST /charges` nhận mã đơn và số tiền, trả về kết quả thanh toán
-- [ ] Đọc biến môi trường `PARTNER_DELAY_MS` và `PARTNER_ERROR_RATE` để giả lập đối tác chậm hoặc lỗi
-- [ ] `GET /health/live` và `GET /health/ready`
-- [ ] Ghi log dạng JSON ra stdout
-- [ ] Xử lý `SIGTERM` để tắt êm
+- [x] `POST /charges` nhận mã đơn và số tiền, trả về kết quả thanh toán
+- [x] Đọc biến môi trường `PARTNER_DELAY_MS` và `PARTNER_ERROR_RATE` để giả lập đối tác chậm hoặc lỗi
+- [x] `GET /health/live` và `GET /health/ready`
+- [x] Ghi log dạng JSON ra stdout
+- [x] Xử lý `SIGTERM` để tắt êm
 
 ## File tạo hoặc sửa
 
@@ -18,9 +18,9 @@
 
 ## Xong khi
 
-- [ ] Gọi `POST /charges` bằng `curl` thành công
-- [ ] Đặt `PARTNER_DELAY_MS=1000` thì request mất khoảng 1 giây
-- [ ] Đặt `PARTNER_ERROR_RATE=1` thì mọi request đều lỗi
+- [x] Gọi `POST /charges` bằng `curl` thành công
+- [x] Đặt `PARTNER_DELAY_MS=1000` thì request mất khoảng 1 giây
+- [x] Đặt `PARTNER_ERROR_RATE=1` thì mọi request đều lỗi
 
 **Commit:** `feat(payments): thêm service giả lập thanh toán`
 

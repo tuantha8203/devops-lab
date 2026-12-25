@@ -12,7 +12,7 @@ khách → orders → payments (giả lập đối tác, chỉnh được độ 
 | Service | Nhiệm vụ | Trạng thái |
 | --- | --- | --- |
 | [`orders`](services/orders) | Nhận đơn hàng, lưu PostgreSQL, gọi `payments` để thanh toán | mới có khung |
-| [`payments`](services/payments) | Giả lập việc gọi đối tác thanh toán | mới có khung |
+| [`payments`](services/payments) | Giả lập việc gọi đối tác thanh toán | chạy được |
 
 Mỗi service là một project Node.js + TypeScript riêng, có `package.json` và lockfile riêng.
 
@@ -28,6 +28,21 @@ npm start
 ```
 
 Các lệnh khác: `npm run dev` (tự chạy lại khi sửa code), `npm run typecheck`.
+
+### Biến môi trường của `payments`
+
+| Biến | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| `PORT` | `8081` | cổng nghe |
+| `LOG_LEVEL` | `info` | đặt `debug` để thấy cả log của health check |
+| `PARTNER_DELAY_MS` | `0` | đối tác chậm bao nhiêu mili giây |
+| `PARTNER_ERROR_RATE` | `0` | tỉ lệ đối tác báo lỗi, từ `0` tới `1` |
+
+```bash
+curl -X POST http://localhost:8081/charges \
+  -H 'content-type: application/json' \
+  -d '{"order_id":"ord_1","amount":150000}'
+```
 
 ## Kế hoạch
 

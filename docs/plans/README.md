@@ -90,7 +90,7 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 
 | Xong | Plan | Kết quả |
 | --- | --- | --- |
-| ☐ | [16. Vault: cất secret và đưa vào app](16-vault.md) | App lấy mật khẩu từ Vault, trong Git chỉ còn tên của secret. |
+| ✅ | [16. Vault: cất secret và đưa vào app](16-vault.md) | App lấy mật khẩu từ Vault, trong Git chỉ còn tên của secret. |
 
 ### Phần 8. Observability
 

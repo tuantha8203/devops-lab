@@ -43,7 +43,7 @@
 
 - [x] Cả 4 thử nghiệm ra đúng như bảng
 - [x] Gửi request liên tục trong lúc `kubectl rollout restart`: không có request lỗi. Kết nối mới: 0 lỗi. Kết nối dùng lại: sót 2 lỗi trong khoảng 73.000 request, xem [ghi chú](../ghi-chu/health-check.md)
-- [ ] Tự trả lời được: vì sao liveness không được gọi database?
+- [x] Vì sao liveness không được gọi database: database chết thì mọi pod cùng bị khởi động lại, mà database vẫn không khỏe lên
 
 **Commit:** `infra: thêm probe cho orders và payments`
 

@@ -6,11 +6,11 @@
 
 ## Làm gì
 
-- [ ] Cài Prometheus, Grafana và OpenTelemetry Collector qua Argo CD. Đặt giới hạn bộ nhớ, chỉ giữ dữ liệu vài ngày
-- [ ] Gắn OpenTelemetry vào hai service: histogram cho thời gian xử lý request, gauge cho số kết nối đang dùng trong connection pool
-- [ ] App gửi về Collector, Prometheus lấy số liệu từ Collector
-- [ ] Gắn tên pod vào số liệu, nếu không số của các pod sẽ đè lên nhau
-- [ ] Không dùng mã đơn hay mã khách làm label
+- [x] Cài Prometheus, Grafana và OpenTelemetry Collector qua Argo CD. Đặt giới hạn bộ nhớ, chỉ giữ dữ liệu vài ngày
+- [x] Gắn OpenTelemetry vào hai service: histogram cho thời gian xử lý request, gauge cho số kết nối đang dùng trong connection pool
+- [x] App gửi về Collector, Prometheus lấy số liệu từ Collector
+- [x] Gắn tên pod vào số liệu, nếu không số của các pod sẽ đè lên nhau
+- [x] Không dùng mã đơn hay mã khách làm label
 
 ## Đường đi của dữ liệu trong phần 8
 
@@ -29,9 +29,9 @@ Jaeger cũng lưu trace vào Elasticsearch, nên chỉ phải chạy một nơi 
 
 ## Xong khi
 
-- [ ] Truy vấn PromQL ra đúng số request vừa gửi
-- [ ] Tính được p95 của `POST /orders`
-- [ ] Thấy được CPU, bộ nhớ và throttling của từng pod
+- [x] Truy vấn PromQL ra đúng số request vừa gửi
+- [x] Tính được p95 của `POST /orders`
+- [x] Thấy được CPU, bộ nhớ và throttling của từng pod
 
 **Commit:** `feat: thêm metrics cho orders và payments`
 

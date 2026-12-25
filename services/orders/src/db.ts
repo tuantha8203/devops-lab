@@ -1,4 +1,5 @@
 import pg from "pg";
+import type { PoolStats } from "./metrics.ts";
 
 export type OrderStatus = "pending" | "paid" | "failed";
 
@@ -26,6 +27,7 @@ export interface DatabaseOptions {
   url: string;
   poolMax: number;
   onIdleError: (err: Error) => void;
+  onUnavailable: () => void;
 }
 
 export class Database {
@@ -34,7 +36,10 @@ export class Database {
   // coi là chưa sẵn sàng và app sập hẳn, trong khi nó chỉ đang chậm.
   readonly #healthPool: pg.Pool;
 
-  constructor({ url, poolMax, onIdleError }: DatabaseOptions) {
+  readonly #onUnavailable: () => void;
+
+  constructor({ url, poolMax, onIdleError, onUnavailable }: DatabaseOptions) {
+    this.#onUnavailable = onUnavailable;
     this.#pool = new pg.Pool({ connectionString: url, max: poolMax, connectionTimeoutMillis: 5_000 });
     this.#healthPool = new pg.Pool({
       connectionString: url,
@@ -51,9 +56,17 @@ export class Database {
     try {
       return (await this.#pool.query<R>(text, values)).rows;
     } catch (err) {
-      if (isUnavailable(err)) throw new DatabaseUnavailableError("không dùng được database", { cause: err });
+      if (isUnavailable(err)) {
+        this.#onUnavailable();
+        throw new DatabaseUnavailableError("không dùng được database", { cause: err });
+      }
       throw err;
     }
+  }
+
+  poolStats(): PoolStats {
+    const { totalCount, idleCount, waitingCount, options } = this.#pool;
+    return { used: totalCount - idleCount, idle: idleCount, waiting: waitingCount, max: options.max };
   }
 
   async ping(): Promise<void> {

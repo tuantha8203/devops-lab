@@ -143,6 +143,8 @@ Sửa thì sửa trong `devops-lab-gitops`, Argo CD tự đưa lên cluster. Mig
 
 Compose đọc `.env` rồi truyền giá trị vào từng container. Bản thân service không tự đọc file `.env`. Cả hai service đều có `LOG_LEVEL`, mặc định `info`; đặt `debug` để thấy cả log của health check.
 
+Có `OTEL_EXPORTER_OTLP_ENDPOINT` thì service gửi số liệu về OpenTelemetry Collector ở địa chỉ đó, không có thì tắt hẳn. Trên máy không cần, prod thì Helm chart tự đặt cùng các biến `OTEL_*` khác.
+
 **`orders`**
 
 | Biến | Mặc định | Ý nghĩa |

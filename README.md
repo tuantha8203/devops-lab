@@ -102,6 +102,49 @@ kubectl get nodes
 | Chạy lại | `docker start $(kind get nodes --name devops-lab)` |
 | Xóa hẳn, mất cả dữ liệu | `kind delete cluster --name devops-lab` |
 
+### Deploy app lên cluster
+
+Tạo mật khẩu ngẫu nhiên, chỉ làm một lần cho mỗi cluster. Mật khẩu nằm trong cluster, không ghi vào Git:
+
+```bash
+kubectl -n shop-prod create secret generic shop-secrets \
+  --from-literal=POSTGRES_PASSWORD="$(openssl rand -hex 16)" \
+  --from-literal=RECEIPT_SECRET="$(openssl rand -hex 32)"
+```
+
+Chạy theo thứ tự database → migration → app:
+
+```bash
+kubectl apply -f infra/k8s/postgres.yaml
+kubectl -n shop-prod rollout status statefulset/db
+kubectl apply -f infra/k8s/migrate-job.yaml
+kubectl -n shop-prod wait --for=condition=Complete job/orders-migrate --timeout=180s
+kubectl apply -f infra/k8s/payments.yaml -f infra/k8s/orders.yaml
+```
+
+Gọi thử, `orders` mở ở http://localhost:18080:
+
+```bash
+kubectl -n shop-prod port-forward svc/orders 18080:8080
+```
+
+### Khi pod không chạy
+
+Xem theo thứ tự trạng thái → Events → log:
+
+```bash
+kubectl -n shop-prod get pods
+kubectl -n shop-prod describe pod <tên pod>
+kubectl -n shop-prod logs <tên pod>
+```
+
+| Trạng thái | Nghĩa là | Xem ở đâu |
+| --- | --- | --- |
+| `ImagePullBackOff`, `ErrImagePull` | không tải được image, thường do sai tên hoặc sai tag | Events |
+| `CrashLoopBackOff`, `Error` | app chạy lên rồi tự tắt, Kubernetes cứ khởi động lại | log của app |
+
+Sửa xong thì `kubectl apply` lại file.
+
 ## Biến môi trường
 
 Compose đọc `.env` rồi truyền giá trị vào từng container. Bản thân service không tự đọc file `.env`. Cả hai service đều có `LOG_LEVEL`, mặc định `info`; đặt `debug` để thấy cả log của health check.

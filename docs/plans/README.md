@@ -69,7 +69,7 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 | Xong | Plan | Kết quả |
 | --- | --- | --- |
 | ✅ | [09. Tạo cluster bằng kind](09-kind.md) | Có một cluster 1 control plane và 2 worker trên máy. Đây là môi trường prod. |
-| ☐ | [10. Deploy app và PostgreSQL](10-k8s-app.md) | Cả hệ thống chạy trên Kubernetes bằng manifest tự viết tay. |
+| ✅ | [10. Deploy app và PostgreSQL](10-k8s-app.md) | Cả hệ thống chạy trên Kubernetes bằng manifest tự viết tay. |
 | ☐ | [11. Health check: liveness, readiness, startup](11-health-check.md) | Giải thích được từng loại probe, và tận mắt thấy điều gì xảy ra khi từng loại thất bại. |
 | ☐ | [12. Mở app ra ngoài bằng Gateway API](12-gateway.md) | Truy cập app qua một cửa vào duy nhất, không cần `port-forward`. |
 

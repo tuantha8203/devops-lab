@@ -1,5 +1,6 @@
 import Fastify, { LogController, type FastifyInstance } from "fastify";
 import type { Config } from "./config.ts";
+import { createRequestMetrics } from "./metrics.ts";
 import { callPartner, PartnerError } from "./partner.ts";
 
 interface ChargeBody {
@@ -38,6 +39,7 @@ export function buildApp(config: Config): FastifyInstance {
     closing = true;
   });
 
+  const recordRequest = createRequestMetrics();
   app.addHook("onResponse", async (request, reply) => {
     const route = request.routeOptions.url;
     // Health check được gọi vài giây một lần, để mức debug cho khỏi ngập log.
@@ -51,6 +53,9 @@ export function buildApp(config: Config): FastifyInstance {
       },
       "request xong",
     );
+    if (!route?.startsWith("/health/")) {
+      recordRequest(request.method, route, reply.statusCode, reply.elapsedTime);
+    }
   });
 
   // Process còn trả lời được là còn sống.

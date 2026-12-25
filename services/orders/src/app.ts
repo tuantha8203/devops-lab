@@ -1,6 +1,7 @@
 import Fastify, { LogController, type FastifyInstance } from "fastify";
 import type { Config } from "./config.ts";
 import { Database, DatabaseUnavailableError } from "./db.ts";
+import { createRequestMetrics, observePool } from "./metrics.ts";
 import { charge } from "./payments.ts";
 import { buildReceipt } from "./receipt.ts";
 
@@ -57,15 +58,21 @@ export function buildApp(config: Config): FastifyInstance {
     url: config.databaseUrl,
     poolMax: config.dbPoolMax,
     onIdleError: (err) => app.log.warn({ reason: err.message }, "mất một kết nối database"),
+    onUnavailable: () => poolMetrics.connectionFailed(),
   });
+  const poolMetrics = observePool(() => db.poolStats());
 
   let closing = false;
   app.addHook("preClose", async () => {
     closing = true;
   });
   // onClose chạy sau khi mọi request đã xong, nên lúc này mới đóng database.
-  app.addHook("onClose", async () => db.close());
+  app.addHook("onClose", async () => {
+    poolMetrics.stop();
+    await db.close();
+  });
 
+  const recordRequest = createRequestMetrics();
   app.addHook("onResponse", async (request, reply) => {
     const route = request.routeOptions.url;
     const level = route?.startsWith("/health/") ? "debug" : "info";
@@ -78,6 +85,9 @@ export function buildApp(config: Config): FastifyInstance {
       },
       "request xong",
     );
+    if (!route?.startsWith("/health/")) {
+      recordRequest(request.method, route, reply.statusCode, reply.elapsedTime);
+    }
   });
 
   app.setErrorHandler<Error & { statusCode?: number }>((err, request, reply) => {

@@ -1,3 +1,4 @@
+import { stopTelemetry } from "./telemetry.ts";
 import { buildApp } from "./app.ts";
 import { loadConfig } from "./config.ts";
 
@@ -16,6 +17,7 @@ for (const signal of ["SIGTERM", "SIGINT"] as const) {
       app.log.error({ err }, "tắt bị lỗi");
       process.exitCode = 1;
     }
+    await stopTelemetry();
   });
 }
 

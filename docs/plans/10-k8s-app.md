@@ -6,11 +6,11 @@
 
 ## Làm gì
 
-- [ ] PostgreSQL: StatefulSet có volume riêng, và Service
-- [ ] `orders`, `payments`: Deployment 2 pod, Service và ConfigMap. Dùng image từ GHCR, ghi rõ tag
-- [ ] Tạo Secret mật khẩu bằng lệnh `kubectl`, **không** commit. Plan 16 sẽ thay bằng Vault
-- [ ] Chạy migration bằng một Job trước khi chạy `orders`
-- [ ] Tập debug theo thứ tự trạng thái → Events → log: ghi sai tên image (`ImagePullBackOff`), rồi cho app lỗi lúc khởi động (`CrashLoopBackOff`)
+- [x] PostgreSQL: StatefulSet có volume riêng, và Service
+- [x] `orders`, `payments`: Deployment 2 pod, Service và ConfigMap. Dùng image từ GHCR, ghi rõ tag
+- [x] Tạo Secret mật khẩu bằng lệnh `kubectl`, **không** commit. Plan 16 sẽ thay bằng Vault
+- [x] Chạy migration bằng một Job trước khi chạy `orders`
+- [x] Tập debug theo thứ tự trạng thái → Events → log: ghi sai tên image (`ImagePullBackOff`), rồi cho app lỗi lúc khởi động (`CrashLoopBackOff`)
 
 ## File tạo hoặc sửa
 
@@ -18,9 +18,9 @@
 
 ## Xong khi
 
-- [ ] `kubectl port-forward` vào `orders` rồi tạo được đơn
-- [ ] `kubectl get pods -o wide`: pod nằm trên cả hai worker
-- [ ] Xóa pod `orders`, Kubernetes tự tạo pod mới. Xóa pod database, đơn cũ vẫn còn
+- [x] `kubectl port-forward` vào `orders` rồi tạo được đơn
+- [x] `kubectl get pods -o wide`: pod nằm trên cả hai worker
+- [x] Xóa pod `orders`, Kubernetes tự tạo pod mới. Xóa pod database, đơn cũ vẫn còn
 
 **Commit:** `infra: deploy app và PostgreSQL lên Kubernetes`
 

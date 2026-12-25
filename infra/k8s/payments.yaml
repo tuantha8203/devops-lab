@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: payments
+  namespace: shop-prod
+data:
+  LOG_LEVEL: info
+  PARTNER_DELAY_MS: "0"
+  PARTNER_ERROR_RATE: "0"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+  namespace: shop-prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments
+  template:
+    metadata:
+      labels:
+        app: payments
+    spec:
+      containers:
+        - name: payments
+          image: ghcr.io/tuantha8203/devops-lab-payments:b2f2000564d2f337cec1c819ff1f426a56539533
+          ports:
+            - containerPort: 8081
+          envFrom:
+            - configMapRef:
+                name: payments
+---
+# Địa chỉ ổn định đứng trước các pod: orders gọi http://payments:8081
+apiVersion: v1
+kind: Service
+metadata:
+  name: payments
+  namespace: shop-prod
+spec:
+  selector:
+    app: payments
+  ports:
+    - port: 8081

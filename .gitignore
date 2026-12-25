@@ -1,0 +1,16 @@
+# Thư viện và kết quả build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Secret: chỉ commit file mẫu .env.example
+.env
+.env.*
+!.env.example
+
+# Log, hệ điều hành, editor
+*.log
+.DS_Store
+.idea/
+.vscode/

@@ -86,6 +86,22 @@ ghcr.io/tuantha8203/devops-lab-orders:<commit SHA>
 
 Migration chạy bằng chính image `orders`, với lệnh `node dist/migrate.js`.
 
+## Cluster (prod)
+
+Prod là một cluster Kubernetes chạy trên máy bằng [kind](https://kind.sigs.k8s.io/): 1 control plane và 2 worker, mỗi node là một container Docker. Cần cài `kind` và `kubectl`, và cổng 80 của máy phải đang trống.
+
+```bash
+kind create cluster --config infra/kind/cluster.yaml --wait 3m
+kubectl apply -f infra/k8s/namespace.yaml
+kubectl get nodes
+```
+
+| Muốn | Lệnh |
+| --- | --- |
+| Tạm dừng cho nhẹ máy, giữ nguyên mọi thứ | `docker stop $(kind get nodes --name devops-lab)` |
+| Chạy lại | `docker start $(kind get nodes --name devops-lab)` |
+| Xóa hẳn, mất cả dữ liệu | `kind delete cluster --name devops-lab` |
+
 ## Biến môi trường
 
 Compose đọc `.env` rồi truyền giá trị vào từng container. Bản thân service không tự đọc file `.env`. Cả hai service đều có `LOG_LEVEL`, mặc định `info`; đặt `debug` để thấy cả log của health check.

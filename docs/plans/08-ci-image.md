@@ -6,10 +6,10 @@
 
 ## Làm gì
 
-- [ ] Test pass thì build image của từng service rồi đẩy lên GHCR
-- [ ] Đặt tag theo commit SHA, không dùng `latest`
-- [ ] Chỉ job đẩy image có quyền `packages: write`
-- [ ] Sau lần đẩy đầu tiên, vào trang Packages chuyển hai package sang **public**. GHCR mặc định để private dù repo public, và cluster sẽ không kéo được image
+- [x] Test pass thì build image của từng service rồi đẩy lên GHCR
+- [x] Đặt tag theo commit SHA, không dùng `latest`
+- [x] Chỉ job đẩy image có quyền `packages: write`
+- [x] Sau lần đẩy đầu tiên, vào trang Packages chuyển hai package sang **public**. GHCR mặc định để private dù repo public, và cluster sẽ không kéo được image
 
 ## File tạo hoặc sửa
 
@@ -17,9 +17,9 @@
 
 ## Xong khi
 
-- [ ] Merge một pull request, trang Packages có hai image mới đúng tag
-- [ ] `docker logout ghcr.io` rồi `docker pull` image đó vẫn được
-- [ ] Pull request chưa merge thì không đẩy image nào
+- [x] Merge một pull request, trang Packages có hai image mới đúng tag
+- [x] `docker logout ghcr.io` rồi `docker pull` image đó vẫn được
+- [x] Pull request chưa merge thì không đẩy image nào
 
 **Commit:** `ci: build và đẩy image lên GHCR`
 

@@ -75,6 +75,17 @@ npm test
 
 Khi mở pull request, GitHub Actions tự chạy đúng ba lệnh trên cho từng service ([ci.yml](.github/workflows/ci.yml)). Nhánh `main` được bảo vệ: phải qua pull request, và hai check `payments`, `orders` phải pass thì mới merge được.
 
+## Image
+
+Code vào `main` và test pass thì CI build image rồi đẩy lên GitHub Container Registry. Tag là commit SHA đầy đủ, không có `latest`:
+
+```text
+ghcr.io/tuantha8203/devops-lab-payments:<commit SHA>
+ghcr.io/tuantha8203/devops-lab-orders:<commit SHA>
+```
+
+Migration chạy bằng chính image `orders`, với lệnh `node dist/migrate.js`.
+
 ## Biến môi trường
 
 Compose đọc `.env` rồi truyền giá trị vào từng container. Bản thân service không tự đọc file `.env`. Cả hai service đều có `LOG_LEVEL`, mặc định `info`; đặt `debug` để thấy cả log của health check.

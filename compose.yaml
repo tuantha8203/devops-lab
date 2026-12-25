@@ -1,0 +1,78 @@
+# Môi trường local: docker compose up -d --build --wait
+name: devops-lab
+
+# orders và migrate dùng chung image và cấu hình này
+x-orders: &orders
+  image: devops-lab-orders
+  build: ./services/orders
+  environment:
+    # Trong mạng của Compose, các service gọi nhau bằng tên: db, payments
+    DATABASE_URL: postgres://app:${POSTGRES_PASSWORD:?hãy chạy cp .env.example .env}@db:5432/app
+    RECEIPT_SECRET: ${RECEIPT_SECRET:?hãy chạy cp .env.example .env}
+    PAYMENTS_URL: http://payments:8081
+    PAYMENTS_TIMEOUT_MS: ${PAYMENTS_TIMEOUT_MS:-10000}
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?hãy chạy cp .env.example .env}
+      POSTGRES_DB: app
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: lúc khởi tạo lần đầu, PostgreSQL chỉ nghe qua socket nên chưa tính là sẵn sàng
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "app"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+
+  # Chạy migration một lần rồi thoát
+  migrate:
+    <<: *orders
+    command: ["node", "dist/migrate.js"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  payments:
+    image: devops-lab-payments
+    build: ./services/payments
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PARTNER_DELAY_MS: ${PARTNER_DELAY_MS:-0}
+      PARTNER_ERROR_RATE: ${PARTNER_ERROR_RATE:-0}
+    ports:
+      - "127.0.0.1:8081:8081"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/health/ready"]
+      interval: 3s
+      timeout: 2s
+      retries: 3
+      start_period: 10s
+
+  orders:
+    <<: *orders
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      # ready có kiểm tra database, nên database chết thì orders thành unhealthy
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health/ready"]
+      interval: 3s
+      timeout: 2s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      payments:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -16,36 +16,16 @@ khách → orders → payments (giả lập đối tác, chỉnh được độ 
 
 Mỗi service là một project Node.js + TypeScript riêng, có `package.json` và lockfile riêng.
 
-## Chạy thử
+## Chạy trên máy
 
-Cần Node.js 24 trở lên và Docker. Chạy PostgreSQL:
-
-```bash
-docker run -d --name shop-db -p 127.0.0.1:5432:5432 \
-  -e POSTGRES_USER=app -e POSTGRES_PASSWORD=app -e POSTGRES_DB=app \
-  postgres:17-alpine
-```
-
-Terminal 1, chạy `payments`:
+Chỉ cần Docker:
 
 ```bash
-cd services/payments
-npm ci && npm run build
-npm start
+cp .env.example .env
+docker compose up -d --build --wait
 ```
 
-Terminal 2, chạy `orders`:
-
-```bash
-cd services/orders
-npm ci && npm run build
-export DATABASE_URL=postgres://app:app@localhost:5432/app
-export RECEIPT_SECRET=local-only
-npm run migrate
-npm start
-```
-
-Terminal 3, tạo một đơn rồi xem lại:
+Lệnh này chạy PostgreSQL, migration, `payments` và `orders` theo đúng thứ tự. Tạo một đơn rồi xem lại:
 
 ```bash
 curl -X POST http://localhost:8080/orders \
@@ -55,9 +35,26 @@ curl -X POST http://localhost:8080/orders \
 curl 'http://localhost:8080/orders?customer_id=cus_1'
 ```
 
-Xong thì xóa database: `docker rm -f -v shop-db`.
+| Muốn | Lệnh |
+| --- | --- |
+| Xem trạng thái | `docker compose ps -a` |
+| Xem log | `docker compose logs -f orders payments` |
+| Giả lập đối tác chậm hoặc lỗi | sửa `PARTNER_DELAY_MS`, `PARTNER_ERROR_RATE` trong `.env`, rồi `docker compose up -d --wait` |
+| Tạo 1 triệu đơn mẫu | `docker compose run --rm orders node dist/seed.js 1000000` |
+| Dừng, giữ dữ liệu | `docker compose down` |
+| Dừng, xóa cả dữ liệu | `docker compose down -v` |
 
-Các lệnh khác trong từng service: `npm run dev` (tự chạy lại khi sửa code), `npm run typecheck`. Riêng `orders` có `npm run seed -- 1000000` để tạo đơn mẫu.
+### Chạy một service ngoài Docker
+
+Tiện khi đang sửa code, cần Node.js 24 trở lên. Ví dụ với `orders`, dừng bản trong Docker để nhường cổng:
+
+```bash
+docker compose stop orders
+cd services/orders
+npm ci
+export DATABASE_URL=postgres://app:app@localhost:5432/app RECEIPT_SECRET=local-only
+npm run dev
+```
 
 ## Kiểm tra code
 
@@ -69,27 +66,16 @@ npm run typecheck
 npm test
 ```
 
-Test của `orders` cần PostgreSQL thật. Mỗi lần chạy, nó tạo một database riêng rồi xóa đi, nên dùng chung được với database `shop-db` ở trên mà không đụng tới dữ liệu:
+Test của `orders` cần PostgreSQL thật. Mỗi lần chạy, nó tạo một database riêng rồi xóa đi, nên dùng chung được với database của Compose mà không đụng tới dữ liệu:
 
 ```bash
 export TEST_DATABASE_URL=postgres://app:app@localhost:5432/app
 npm test
 ```
 
-## Build image
-
-```bash
-docker build -t devops-lab-payments services/payments
-docker build -t devops-lab-orders services/orders
-
-docker run --rm -p 127.0.0.1:8081:8081 devops-lab-payments
-```
-
-Migration chạy bằng chính image của `orders`, với lệnh `node dist/migrate.js`.
-
 ## Biến môi trường
 
-Service chỉ đọc biến môi trường được truyền vào, không tự đọc file `.env`. Cả hai service đều có `LOG_LEVEL`, mặc định `info`; đặt `debug` để thấy cả log của health check.
+Compose đọc `.env` rồi truyền giá trị vào từng container. Bản thân service không tự đọc file `.env`. Cả hai service đều có `LOG_LEVEL`, mặc định `info`; đặt `debug` để thấy cả log của health check.
 
 **`orders`**
 

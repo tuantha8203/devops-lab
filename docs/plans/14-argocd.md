@@ -6,11 +6,11 @@
 
 ## Làm gì
 
-- [ ] Tạo repo cấu hình `devops-lab-gitops`, chuyển sang đó: chart, values, và `infra/` (trừ `infra/kind/`)
-- [ ] Cài Argo CD vào cluster
-- [ ] Khai báo ứng dụng: một cho `infra/`, một cho `orders`, một cho `payments`
-- [ ] Bật auto-sync, `selfHeal` và `prune`
-- [ ] Secret mật khẩu vẫn tạo tay tới plan 16
+- [x] Tạo repo cấu hình `devops-lab-gitops`, chuyển sang đó: chart, values, và `infra/` (trừ `infra/kind/`)
+- [x] Cài Argo CD vào cluster
+- [x] Khai báo ứng dụng: một cho `infra/`, một cho `orders`, một cho `payments`
+- [x] Bật auto-sync, `selfHeal` và `prune`
+- [x] Secret mật khẩu vẫn tạo tay tới plan 16
 
 ## File tạo hoặc sửa
 
@@ -18,8 +18,8 @@ repo mới `devops-lab-gitops`: `apps/`, `charts/`, `values/`, `infra/`
 
 ## Xong khi
 
-- [ ] Sửa số pod trong Git, cluster đổi theo mà không cần gõ `kubectl`
-- [ ] Sửa tay bằng `kubectl scale`, Argo CD tự đưa về đúng như Git
+- [x] Sửa số pod trong Git, cluster đổi theo mà không cần gõ `kubectl`
+- [x] Sửa tay bằng `kubectl scale`, Argo CD tự đưa về đúng như Git
 
 **Commit:** `feat: deploy prod bằng Argo CD`
 

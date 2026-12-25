@@ -83,7 +83,7 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 
 | Xong | Plan | Kết quả |
 | --- | --- | --- |
-| ☐ | [14. Cài Argo CD](14-argocd.md) | Git là chuẩn: sửa file trong Git thì prod tự đổi theo. |
+| ✅ | [14. Cài Argo CD](14-argocd.md) | Git là chuẩn: sửa file trong Git thì prod tự đổi theo. |
 | ☐ | [15. Đưa bản mới lên prod và rollback](15-release.md) | Lên prod là merge một pull request, quay về bản cũ là `git revert`. |
 
 ### Phần 7. Vault

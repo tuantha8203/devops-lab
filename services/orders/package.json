@@ -10,10 +10,17 @@
     "dev": "node --watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "migrate": "node dist/migrate.js",
+    "seed": "node dist/seed.js"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
     "typescript": "~6.0"
+  },
+  "dependencies": {
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1"
   }
 }

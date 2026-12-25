@@ -6,13 +6,13 @@
 
 ## Làm gì
 
-- [ ] `POST /orders`: tạo đơn, gọi `payments`, cập nhật trạng thái `pending`, `paid` hoặc `failed`
-- [ ] `GET /orders/:id` và `GET /orders?customer_id=...` (có phân trang)
-- [ ] `GET /orders/:id/receipt`: tạo biên lai
-- [ ] Migration là một lệnh riêng (`npm run migrate`), app **không** tự chạy migration khi khởi động
-- [ ] `/health/live` không gọi database, `/health/ready` có gọi database
-- [ ] Database mất kết nối thì app không được chết theo; nhận `SIGTERM` thì tắt êm
-- [ ] Script tạo dữ liệu mẫu (`npm run seed`), chỉnh được số dòng
+- [x] `POST /orders`: tạo đơn, gọi `payments`, cập nhật trạng thái `pending`, `paid` hoặc `failed`
+- [x] `GET /orders/:id` và `GET /orders?customer_id=...` (có phân trang)
+- [x] `GET /orders/:id/receipt`: tạo biên lai
+- [x] Migration là một lệnh riêng (`npm run migrate`), app **không** tự chạy migration khi khởi động
+- [x] `/health/live` không gọi database, `/health/ready` có gọi database
+- [x] Database mất kết nối thì app không được chết theo; nhận `SIGTERM` thì tắt êm
+- [x] Script tạo dữ liệu mẫu (`npm run seed`), chỉnh được số dòng
 
 ## Ba chỗ chậm cố tình để lại
 
@@ -30,9 +30,9 @@
 
 ## Xong khi
 
-- [ ] Tạo một đơn bằng `curl`, đọc lại được đơn đó
-- [ ] Tắt database: `/health/live` vẫn trả 200, `/health/ready` báo lỗi. Bật lại thì app tự hồi phục
-- [ ] Tắt `payments`: `POST /orders` trả lỗi rõ ràng
+- [x] Tạo một đơn bằng `curl`, đọc lại được đơn đó
+- [x] Tắt database: `/health/live` vẫn trả 200, `/health/ready` báo lỗi. Bật lại thì app tự hồi phục
+- [x] Tắt `payments`: `POST /orders` trả lỗi rõ ràng
 
 **Commit:** `feat(orders): thêm service đơn hàng`
 

@@ -47,7 +47,7 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 | --- | --- | --- |
 | ✅ | [01. Tạo repo và khung thư mục](01-repo.md) | Có repo `devops-lab` trên GitHub với khung thư mục rõ ràng, để mọi plan sau chỉ việc thêm vào. |
 | ✅ | [02. Service payments](02-payments.md) | Có service nhỏ giả lập việc gọi đối tác thanh toán, chỉnh được độ chậm và tỉ lệ lỗi để dùng khi giả lập sự cố. |
-| ☐ | [03. Service orders](03-orders.md) | Có service chính: nhận đơn hàng, lưu PostgreSQL và gọi sang `payments`. Ba chỗ chậm của phần 9 được cài sẵn ở đây. |
+| ✅ | [03. Service orders](03-orders.md) | Có service chính: nhận đơn hàng, lưu PostgreSQL và gọi sang `payments`. Ba chỗ chậm của phần 9 được cài sẵn ở đây. |
 | ☐ | [04. Test tự động](04-test.md) | Có vài test đủ tin cậy để CI dựa vào đó mà cho phép merge. |
 
 ### Phần 2. Local: Docker và Docker Compose

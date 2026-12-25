@@ -27,7 +27,46 @@ spec:
         - name: payments
           image: ghcr.io/tuantha8203/devops-lab-payments:b2f2000564d2f337cec1c819ff1f426a56539533
           ports:
-            - containerPort: 8081
+            - name: http
+              containerPort: 8081
+          # Khởi động xong chưa? Cho tối đa 60 giây (30 lần x 2 giây).
+          # Hai probe dưới chỉ bắt đầu chạy khi probe này đã qua.
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          # Process còn trả lời không? Thất bại 3 lần liền thì khởi động lại container.
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          # Thất bại thì ngừng nhận request, KHÔNG khởi động lại.
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          lifecycle:
+            # Chờ cho cả cluster biết pod này sắp tắt và ngừng gửi request tới, rồi mới tắt app.
+            preStop:
+              sleep:
+                seconds: 5
+          resources:
+            # requests: phần được giữ chỗ khi xếp pod vào node.
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            # limits: quá CPU thì bị chạy chậm lại, quá bộ nhớ thì bị giết (OOMKilled).
+            limits:
+              cpu: 500m
+              memory: 256Mi
           envFrom:
             - configMapRef:
                 name: payments

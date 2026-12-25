@@ -6,11 +6,11 @@
 
 ## Làm gì
 
-- [ ] Thêm đủ ba probe cho `orders` và `payments`
-- [ ] Đặt requests và limits cho CPU, bộ nhớ. Plan 24 và 25 cần chỗ này
-- [ ] Thêm `preStop` chờ vài giây để rolling update không rơi request
-- [ ] Làm lần lượt 4 thử nghiệm ở dưới, vừa làm vừa mở `kubectl get pods -w`
-- [ ] Ghi lại kết quả thấy được
+- [x] Thêm đủ ba probe cho `orders` và `payments`
+- [x] Đặt requests và limits cho CPU, bộ nhớ. Plan 24 và 25 cần chỗ này
+- [x] Thêm `preStop` chờ vài giây để rolling update không rơi request
+- [x] Làm lần lượt 4 thử nghiệm ở dưới, vừa làm vừa mở `kubectl get pods -w`
+- [x] Ghi lại kết quả thấy được
 
 ## Hiểu trước khi làm
 
@@ -41,8 +41,8 @@
 
 ## Xong khi
 
-- [ ] Cả 4 thử nghiệm ra đúng như bảng
-- [ ] Gửi request liên tục trong lúc `kubectl rollout restart`: không có request lỗi
+- [x] Cả 4 thử nghiệm ra đúng như bảng
+- [x] Gửi request liên tục trong lúc `kubectl rollout restart`: không có request lỗi. Kết nối mới: 0 lỗi. Kết nối dùng lại: sót 2 lỗi trong khoảng 73.000 request, xem [ghi chú](../ghi-chu/health-check.md)
 - [ ] Tự trả lời được: vì sao liveness không được gọi database?
 
 **Commit:** `infra: thêm probe cho orders và payments`

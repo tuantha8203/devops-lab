@@ -1,0 +1,40 @@
+# Plan 17 · Metrics: OpenTelemetry, Prometheus, Grafana
+
+**Phần 8. Observability**
+
+**Mục tiêu:** Xem được số request, tỉ lệ lỗi và latency của từng service.
+
+## Làm gì
+
+- [ ] Cài Prometheus, Grafana và OpenTelemetry Collector qua Argo CD. Đặt giới hạn bộ nhớ, chỉ giữ dữ liệu vài ngày
+- [ ] Gắn OpenTelemetry vào hai service: histogram cho thời gian xử lý request, gauge cho số kết nối đang dùng trong connection pool
+- [ ] App gửi về Collector, Prometheus lấy số liệu từ Collector
+- [ ] Gắn tên pod vào số liệu, nếu không số của các pod sẽ đè lên nhau
+- [ ] Không dùng mã đơn hay mã khách làm label
+
+## Đường đi của dữ liệu trong phần 8
+
+```text
+orders, payments
+   ├─ metrics → Collector → Prometheus    ─┐
+   ├─ trace   → Collector → Jaeger        ─┼→ Grafana
+   └─ stdout  → Collector → Elasticsearch ─┘
+```
+
+Jaeger cũng lưu trace vào Elasticsearch, nên chỉ phải chạy một nơi lưu.
+
+## File tạo hoặc sửa
+
+`services/*/src/`, `infra/monitoring/` ở repo `devops-lab-gitops`
+
+## Xong khi
+
+- [ ] Truy vấn PromQL ra đúng số request vừa gửi
+- [ ] Tính được p95 của `POST /orders`
+- [ ] Thấy được CPU, bộ nhớ và throttling của từng pod
+
+**Commit:** `feat: thêm metrics cho orders và payments`
+
+---
+
+← [Plan 16](16-vault.md) · [Mục lục](README.md) · [Plan 18](18-logs.md) →

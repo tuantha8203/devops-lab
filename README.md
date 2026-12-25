@@ -59,6 +59,23 @@ Xong thì xóa database: `docker rm -f -v shop-db`.
 
 Các lệnh khác trong từng service: `npm run dev` (tự chạy lại khi sửa code), `npm run typecheck`. Riêng `orders` có `npm run seed -- 1000000` để tạo đơn mẫu.
 
+## Kiểm tra code
+
+Chạy trong từng service:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+```
+
+Test của `orders` cần PostgreSQL thật. Mỗi lần chạy, nó tạo một database riêng rồi xóa đi, nên dùng chung được với database `shop-db` ở trên mà không đụng tới dữ liệu:
+
+```bash
+export TEST_DATABASE_URL=postgres://app:app@localhost:5432/app
+npm test
+```
+
 ## Biến môi trường
 
 Service chỉ đọc biến môi trường được truyền vào, không tự đọc file `.env`. Cả hai service đều có `LOG_LEVEL`, mặc định `info`; đặt `debug` để thấy cả log của health check.

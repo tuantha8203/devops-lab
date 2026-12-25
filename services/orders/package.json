@@ -8,16 +8,21 @@
   },
   "scripts": {
     "dev": "node --watch src/index.ts",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc",
     "migrate": "node dist/migrate.js",
-    "seed": "node dist/seed.js"
+    "seed": "node dist/seed.js",
+    "lint": "eslint .",
+    "test": "node --test 'test/**/*.test.ts'"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
     "@types/pg": "^8.23.1",
-    "typescript": "~6.0"
+    "eslint": "^10.17.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0"
   },
   "dependencies": {
     "fastify": "^5.12.10",

@@ -114,3 +114,27 @@ jobs:
           echo "$GHCR_TOKEN" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
           docker push "$IMAGE"
           echo "Đã đẩy \`$IMAGE\`" >> "$GITHUB_STEP_SUMMARY"
+
+  # Image đã nằm trên GHCR thì mở pull request đổi tag ở repo cấu hình.
+  # CI không đụng tới cluster: merge pull request đó thì Argo CD mới đưa lên prod.
+  release-pr:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # cần cả lịch sử để so với bản prod đang chạy
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/devops-lab-gitops
+          path: gitops
+          # Token chỉ ghi được vào devops-lab-gitops. GITHUB_TOKEN có sẵn không ghi được sang repo khác.
+          token: ${{ secrets.GITOPS_TOKEN }}
+      - run: .github/scripts/release-pr.sh
+        env:
+          SHA: ${{ github.sha }}
+          SOURCE_REPO: ${{ github.repository }}
+          GITOPS_DIR: gitops
+          GH_TOKEN: ${{ secrets.GITOPS_TOKEN }}

@@ -107,6 +107,19 @@ Prod chạy cái gì thì ghi ở repo [devops-lab-gitops](https://github.com/tu
 
 App mở ở http://shop.localhost, chỉ có `/orders`. `payments` và `/health/*` không có route nên bên ngoài nhận 404.
 
+### Đưa bản mới lên prod
+
+```text
+merge code → CI test → build image → đẩy lên GHCR → CI mở pull request ở devops-lab-gitops
+           → bạn merge → Argo CD thấy Git đổi → rolling update vào prod
+```
+
+CI chỉ đưa lên service có code thay đổi so với bản prod đang chạy, nên sửa tài liệu thì không có pull request nào. Nếu pull request cũ chưa merge, nó được cập nhật thành bản mới nhất.
+
+Quay về bản cũ: vào pull request đã merge ở `devops-lab-gitops`, bấm **Revert** rồi merge.
+
+CI cần secret `GITOPS_TOKEN`: một fine-grained token chỉ có quyền ghi **Contents** và **Pull requests** của `devops-lab-gitops`. CI không có quyền truy cập cluster.
+
 ### Khi pod không chạy
 
 Xem theo thứ tự trạng thái → Events → log:

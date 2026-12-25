@@ -122,11 +122,25 @@ kubectl -n shop-prod wait --for=condition=Complete job/orders-migrate --timeout=
 kubectl apply -f infra/k8s/payments.yaml -f infra/k8s/orders.yaml
 ```
 
-Gọi thử, `orders` mở ở http://localhost:18080:
+### Mở app ra ngoài
+
+Cửa vào là [Envoy Gateway](https://gateway.envoyproxy.io/), cài bằng `helm`, một lần cho mỗi cluster:
 
 ```bash
-kubectl -n shop-prod port-forward svc/orders 18080:8080
+helm install envoy-gateway oci://docker.io/envoyproxy/gateway-helm --version v1.10.1 \
+  -n envoy-gateway-system --create-namespace --wait
+kubectl apply -f infra/gateway/
+kubectl -n shop-prod wait --for=condition=Programmed gateway/shop --timeout=180s
 ```
+
+Gọi thử:
+
+```bash
+curl -H 'content-type: application/json' \
+  -d '{"customer_id":"cus_1","amount":150000}' http://shop.localhost/orders
+```
+
+Chỉ `/orders` của `shop.localhost` được mở. `payments` và `/health/*` không có route nên bên ngoài nhận 404.
 
 ### Khi pod không chạy
 

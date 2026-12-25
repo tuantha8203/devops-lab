@@ -92,7 +92,6 @@ Prod là một cluster Kubernetes chạy trên máy bằng [kind](https://kind.s
 
 ```bash
 kind create cluster --config infra/kind/cluster.yaml --wait 3m
-kubectl apply -f infra/k8s/namespace.yaml
 kubectl get nodes
 ```
 
@@ -102,60 +101,11 @@ kubectl get nodes
 | Chạy lại | `docker start $(kind get nodes --name devops-lab)` |
 | Xóa hẳn, mất cả dữ liệu | `kind delete cluster --name devops-lab` |
 
-### Deploy app lên cluster
+### Deploy
 
-Tạo mật khẩu ngẫu nhiên, chỉ làm một lần cho mỗi cluster. Mật khẩu nằm trong cluster, không ghi vào Git:
+Prod chạy cái gì thì ghi ở repo [devops-lab-gitops](https://github.com/tuantha8203/devops-lab-gitops): Helm chart, phiên bản của từng service, database, Gateway. Argo CD trong cluster theo dõi repo đó và tự đồng bộ. Cách dựng từ đầu cũng nằm trong README ở đó.
 
-```bash
-kubectl -n shop-prod create secret generic shop-secrets \
-  --from-literal=POSTGRES_PASSWORD="$(openssl rand -hex 16)" \
-  --from-literal=RECEIPT_SECRET="$(openssl rand -hex 32)"
-```
-
-Chạy database:
-
-```bash
-kubectl apply -f infra/k8s/postgres.yaml
-kubectl -n shop-prod rollout status statefulset/db
-```
-
-Cài cửa vào, [Envoy Gateway](https://gateway.envoyproxy.io/), một lần cho mỗi cluster:
-
-```bash
-helm install envoy-gateway oci://docker.io/envoyproxy/gateway-helm --version v1.10.1 \
-  -n envoy-gateway-system --create-namespace --wait
-kubectl apply -f infra/gateway/
-kubectl -n shop-prod wait --for=condition=Programmed gateway/shop --timeout=180s
-```
-
-Cài hai service. Cả hai dùng chung chart `charts/shop-service`, phần riêng nằm trong `charts/values/`:
-
-```bash
-helm upgrade --install payments charts/shop-service -n shop-prod \
-  -f charts/values/payments.yaml --rollback-on-failure
-helm upgrade --install orders charts/shop-service -n shop-prod \
-  -f charts/values/orders.yaml --rollback-on-failure
-```
-
-Gọi thử:
-
-```bash
-curl -H 'content-type: application/json' \
-  -d '{"customer_id":"cus_1","amount":150000}' http://shop.localhost/orders
-```
-
-Chỉ `/orders` của `shop.localhost` được mở. `payments` và `/health/*` không có route nên bên ngoài nhận 404.
-
-### Đổi phiên bản và quay lại bản cũ
-
-Sửa `image.tag` hoặc cấu hình trong `charts/values/` rồi chạy lại đúng lệnh `helm upgrade` ở trên. Với `orders`, migration chạy trước. Migration lỗi hoặc pod mới không sẵn sàng thì Helm tự quay về bản cũ.
-
-```bash
-helm history orders -n shop-prod
-helm rollback orders <số revision> -n shop-prod --wait
-```
-
-`helm rollback` chỉ đưa app và cấu hình về bản cũ, **không** hoàn tác migration đã chạy trong database.
+App mở ở http://shop.localhost, chỉ có `/orders`. `payments` và `/health/*` không có route nên bên ngoài nhận 404.
 
 ### Khi pod không chạy
 
@@ -172,7 +122,7 @@ kubectl -n shop-prod logs <tên pod>
 | `ImagePullBackOff`, `ErrImagePull` | không tải được image, thường do sai tên hoặc sai tag | Events |
 | `CrashLoopBackOff`, `Error` | app chạy lên rồi tự tắt, Kubernetes cứ khởi động lại | log của app |
 
-Sửa xong thì chạy lại `helm upgrade`. Migration lỗi thì xem `kubectl -n shop-prod logs job/orders-migrate`.
+Sửa thì sửa trong `devops-lab-gitops`, Argo CD tự đưa lên cluster. Migration lỗi thì xem `kubectl -n shop-prod logs job/orders-migrate`.
 
 ## Biến môi trường
 

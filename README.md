@@ -101,6 +101,8 @@ kubectl get nodes
 | Chạy lại | `docker start $(kind get nodes --name devops-lab)` |
 | Xóa hẳn, mất cả dữ liệu | `kind delete cluster --name devops-lab` |
 
+Chạy lại cluster xong thì mở khóa Vault bằng `scripts/vault-unseal.sh` ở repo `devops-lab-gitops`.
+
 ### Deploy
 
 Prod chạy cái gì thì ghi ở repo [devops-lab-gitops](https://github.com/tuantha8203/devops-lab-gitops): Helm chart, phiên bản của từng service, database, Gateway. Argo CD trong cluster theo dõi repo đó và tự đồng bộ. Cách dựng từ đầu cũng nằm trong README ở đó.

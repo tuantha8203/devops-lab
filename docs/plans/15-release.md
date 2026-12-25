@@ -6,10 +6,10 @@
 
 ## Làm gì
 
-- [ ] Sau khi đẩy image, CI của `devops-lab` mở pull request ghi tag mới vào `values/` của `devops-lab-gitops`
-- [ ] Dùng token chỉ ghi được vào đúng repo đó. CI không giữ quyền truy cập cluster
-- [ ] Merge pull request thì Argo CD tự đồng bộ
-- [ ] Tập rollback: đưa một bản lỗi lên, `git revert`, xem prod quay về bản cũ
+- [x] Sau khi đẩy image, CI của `devops-lab` mở pull request ghi tag mới vào `values/` của `devops-lab-gitops`
+- [x] Dùng token chỉ ghi được vào đúng repo đó. CI không giữ quyền truy cập cluster
+- [x] Merge pull request thì Argo CD tự đồng bộ
+- [x] Tập rollback: đưa một bản lỗi lên, `git revert`, xem prod quay về bản cũ
 
 ## Toàn bộ luồng
 
@@ -24,9 +24,9 @@ merge code → CI test → build image → đẩy lên GHCR → CI mở pull req
 
 ## Xong khi
 
-- [ ] Sửa một dòng code, merge hai pull request, thấy thay đổi ở `http://shop.localhost`
-- [ ] Nhìn commit trong repo cấu hình biết prod đang chạy bản nào
-- [ ] Bản lỗi không qua được readiness thì pod cũ vẫn phục vụ; `git revert` xong thì Argo CD báo `Synced` và `Healthy`
+- [x] Sửa một dòng code, merge hai pull request, thấy thay đổi ở `http://shop.localhost`
+- [x] Nhìn commit trong repo cấu hình biết prod đang chạy bản nào
+- [x] Bản lỗi không qua được readiness thì pod cũ vẫn phục vụ; `git revert` xong thì Argo CD báo `Synced` và `Healthy`
 
 **Commit:** `ci: tự mở pull request đưa bản mới lên prod`
 

@@ -36,6 +36,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      # Pull request chỉ build thử để biết Dockerfile còn đúng, không đẩy lên đâu cả.
+      - if: github.event_name == 'pull_request'
+        run: docker build .
 
   orders:
     runs-on: ubuntu-latest
@@ -73,3 +76,41 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      # Pull request chỉ build thử để biết Dockerfile còn đúng, không đẩy lên đâu cả.
+      - if: github.event_name == 'pull_request'
+        run: docker build .
+
+  # Chỉ chạy khi code đã vào main và cả hai job test đều pass.
+  image:
+    needs: [payments, orders]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write # chỉ job này được đẩy image
+    strategy:
+      matrix:
+        service: [payments, orders]
+    env:
+      # Tag là commit SHA: nhìn image biết ngay nó được build từ code nào.
+      IMAGE: ghcr.io/${{ github.repository }}-${{ matrix.service }}:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        # Label source nối package với repo này trên GitHub.
+        run: |
+          docker build \
+            --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" \
+            --label "org.opencontainers.image.revision=${{ github.sha }}" \
+            --tag "$IMAGE" "services/${{ matrix.service }}"
+      - name: Push
+        env:
+          # Token GitHub tự cấp cho mỗi lần chạy, hết job là hết hạn.
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE"
+          echo "Đã đẩy \`$IMAGE\`" >> "$GITHUB_STEP_SUMMARY"

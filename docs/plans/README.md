@@ -61,7 +61,7 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 
 | Xong | Plan | Kết quả |
 | --- | --- | --- |
-| ☐ | [07. CI: lint và test](07-ci-test.md) | Pull request nào cũng được kiểm tra tự động trước khi merge. |
+| ✅ | [07. CI: lint và test](07-ci-test.md) | Pull request nào cũng được kiểm tra tự động trước khi merge. |
 | ☐ | [08. CI: build image và đẩy lên GHCR](08-ci-image.md) | Merge vào `main` là có image mới, gắn với đúng commit đó. |
 
 ### Phần 4. Kubernetes

@@ -73,6 +73,8 @@ export TEST_DATABASE_URL=postgres://app:app@localhost:5432/app
 npm test
 ```
 
+Khi mở pull request, GitHub Actions tự chạy đúng ba lệnh trên cho từng service ([ci.yml](.github/workflows/ci.yml)). Nhánh `main` được bảo vệ: phải qua pull request, và hai check `payments`, `orders` phải pass thì mới merge được.
+
 ## Biến môi trường
 
 Compose đọc `.env` rồi truyền giá trị vào từng container. Bản thân service không tự đọc file `.env`. Cả hai service đều có `LOG_LEVEL`, mặc định `info`; đặt `debug` để thấy cả log của health check.

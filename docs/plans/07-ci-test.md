@@ -6,10 +6,10 @@
 
 ## Làm gì
 
-- [ ] Chạy khi mở pull request và khi push vào `main`
-- [ ] Chạy lint, kiểm tra kiểu và test cho từng service, có PostgreSQL cho integration test
-- [ ] `permissions` mặc định chỉ có `contents: read`, action ghim theo commit SHA
-- [ ] Bật luật bảo vệ nhánh `main`: phải qua pull request và CI phải pass. Số người duyệt để 0, vì bạn không tự duyệt được pull request của mình
+- [x] Chạy khi mở pull request và khi push vào `main`
+- [x] Chạy lint, kiểm tra kiểu và test cho từng service, có PostgreSQL cho integration test
+- [x] `permissions` mặc định chỉ có `contents: read`, action ghim theo commit SHA
+- [x] Bật luật bảo vệ nhánh `main`: phải qua pull request và CI phải pass. Số người duyệt để 0, vì bạn không tự duyệt được pull request của mình
 
 ## File tạo hoặc sửa
 
@@ -17,8 +17,8 @@
 
 ## Xong khi
 
-- [ ] Mở pull request có test fail thì không merge được
-- [ ] Sửa lại cho đúng thì merge được
+- [x] Mở pull request có test fail thì không merge được
+- [x] Sửa lại cho đúng thì merge được
 
 **Commit:** `ci: chạy lint và test cho mỗi pull request`
 

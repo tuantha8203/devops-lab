@@ -2,6 +2,7 @@ import Fastify, { LogController, type FastifyInstance } from "fastify";
 import type { Config } from "./config.ts";
 import { createRequestMetrics } from "./metrics.ts";
 import { callPartner, PartnerError } from "./partner.ts";
+import { inSpan, nameRequestSpan, traceFields } from "./tracing.ts";
 
 interface ChargeBody {
   order_id: string;
@@ -25,6 +26,7 @@ export function buildApp(config: Config): FastifyInstance {
       messageKey: "msg",
       timestamp: () => `,"time":"${new Date().toISOString()}"`,
       formatters: { level: (label) => ({ level: label }) },
+      mixin: traceFields,
     },
     // Tự ghi một dòng cho mỗi request ở hook onResponse bên dưới.
     logController: new LogController({ disableRequestLogging: true }),
@@ -37,6 +39,10 @@ export function buildApp(config: Config): FastifyInstance {
   let closing = false;
   app.addHook("preClose", async () => {
     closing = true;
+  });
+
+  app.addHook("onRequest", async (request) => {
+    nameRequestSpan(request.method, request.routeOptions.url);
   });
 
   const recordRequest = createRequestMetrics();
@@ -76,10 +82,9 @@ export function buildApp(config: Config): FastifyInstance {
       const elapsed = () => Math.round(performance.now() - startedAt);
 
       try {
-        const chargeId = await callPartner({
-          delayMs: config.partnerDelayMs,
-          errorRate: config.partnerErrorRate,
-        });
+        const chargeId = await inSpan("partner.charge", () =>
+          callPartner({ delayMs: config.partnerDelayMs, errorRate: config.partnerErrorRate }),
+        );
         request.log.info({ order_id, duration_ms: elapsed() }, "đối tác xử lý xong");
         return reply.code(201).send({ charge_id: chargeId, order_id, amount, status: "succeeded" });
       } catch (err) {

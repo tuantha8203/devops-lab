@@ -1,4 +1,4 @@
-# Plan 22 · Sự cố 1: dịch vụ ngoài bị chậm
+# Plan 21 · Sự cố 1: dịch vụ ngoài bị chậm
 
 **Phần 9. Hiệu năng: giả lập, đo, tìm, sửa**
 
@@ -38,4 +38,4 @@ Mọi thay đổi cấu hình phải sửa trong `devops-lab-gitops`. Sửa bằ
 
 ---
 
-← [Plan 21](21-alert.md) · [Mục lục](README.md) · [Plan 23](23-missing-index.md) →
+← [Plan 20](20-dashboard.md) · [Mục lục](README.md) · [Plan 22](22-missing-index.md) →

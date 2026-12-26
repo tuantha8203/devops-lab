@@ -8,4 +8,4 @@ CREATE TABLE orders (
   updated_at  timestamptz NOT NULL DEFAULT now()
 );
 
--- Cố tình KHÔNG tạo index cho customer_id: plan 23 dùng chỗ này để tập tìm câu truy vấn chậm.
+-- Cố tình KHÔNG tạo index cho customer_id: plan 22 dùng chỗ này để tập tìm câu truy vấn chậm.

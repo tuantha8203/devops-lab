@@ -1,4 +1,4 @@
-# Plan 23 · Sự cố 2: database thiếu index
+# Plan 22 · Sự cố 2: database thiếu index
 
 **Phần 9. Hiệu năng: giả lập, đo, tìm, sửa**
 
@@ -35,4 +35,4 @@ Thêm pod `orders` lúc này không giúp gì, vì chỗ nghẽn là database.
 
 ---
 
-← [Plan 22](22-slow-partner.md) · [Mục lục](README.md) · [Plan 24](24-cpu.md) →
+← [Plan 21](21-slow-partner.md) · [Mục lục](README.md) · [Plan 23](23-cpu.md) →

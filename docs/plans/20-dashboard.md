@@ -44,4 +44,4 @@ Cách đọc: xem hàng 1 trước để biết có vấn đề không, rồi xe
 
 ---
 
-← [Plan 19](19-tracing.md) · [Mục lục](README.md) · [Plan 21](21-alert.md) →
+← [Plan 19](19-tracing.md) · [Mục lục](README.md) · [Plan 21](21-slow-partner.md) →

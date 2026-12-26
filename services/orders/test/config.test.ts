@@ -8,7 +8,7 @@ test("chỉ đặt biến bắt buộc thì phần còn lại dùng mặc địn
   const config = loadConfig(required);
   assert.equal(config.port, 8080);
   assert.equal(config.dbPoolMax, 10);
-  assert.equal(config.paymentsTimeoutMs, 10_000);
+  assert.equal(config.paymentsTimeoutMs, 1_000);
 });
 
 for (const name of ["DATABASE_URL", "RECEIPT_SECRET"]) {

@@ -6,12 +6,12 @@
 
 ## Làm gì
 
-- [ ] Viết script k6 nhỏ, gửi đều một số request mỗi giây. Chạy k6 bằng Docker, không cần cài
-- [ ] Đo lúc bình thường, chụp lại p50, p95, p99
-- [ ] **Giả lập:** đặt `PARTNER_DELAY_MS=3000`
-- [ ] **Tìm:** đi theo ba bước ở dưới
-- [ ] **Sửa:** hạ `PAYMENTS_TIMEOUT_MS` xuống 1 giây. Hết giờ thì trả `202`, đơn giữ trạng thái `pending`
-- [ ] **Đo lại** đúng cách cũ, ghi hai con số cạnh nhau
+- [x] Viết script k6 nhỏ, gửi đều một số request mỗi giây. Chạy k6 bằng Docker, không cần cài
+- [x] Đo lúc bình thường, chụp lại p50, p95, p99
+- [x] **Giả lập:** đặt `PARTNER_DELAY_MS=3000`
+- [x] **Tìm:** đi theo ba bước ở dưới
+- [x] **Sửa:** hạ `PAYMENTS_TIMEOUT_MS` xuống 1 giây. Hết giờ thì trả `202`, đơn giữ trạng thái `pending`
+- [x] **Đo lại** đúng cách cũ, ghi hai con số cạnh nhau
 
 ## Cách tìm
 
@@ -31,8 +31,8 @@ Mọi thay đổi cấu hình phải sửa trong `devops-lab-gitops`. Sửa bằ
 
 ## Xong khi
 
-- [ ] Có ảnh trace chỉ rõ span gọi đối tác chiếm gần hết thời gian
-- [ ] Sau khi sửa: đối tác vẫn chậm 3 giây, nhưng p95 của `POST /orders` chỉ còn khoảng 1 giây
+- [x] Có ảnh trace chỉ rõ span gọi đối tác chiếm gần hết thời gian
+- [x] Sau khi sửa: đối tác vẫn chậm 3 giây, nhưng p95 của `POST /orders` chỉ còn khoảng 1 giây
 
 **Commit:** `fix(orders): không để user chờ đối tác chậm`
 

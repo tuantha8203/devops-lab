@@ -79,11 +79,14 @@ test("payments không chạy thì trả 503, đơn thành failed", async (t) => 
   assert.equal((await app.inject(`/orders/${res.json().order.id}`)).json().status, "failed");
 });
 
-test("payments không trả lời thì trả 504, đơn giữ pending vì chưa rõ đã trừ tiền chưa", async (t) => {
-  const { app, createOrder } = await startApp(t, () => {});
+test("payments chậm quá thì trả 202, đơn giữ pending vì chưa rõ đã trừ tiền chưa", async (t) => {
+  let calls = 0;
+  const { app, createOrder } = await startApp(t, () => void calls++);
   const res = await createOrder();
-  assert.equal(res.statusCode, 504);
-  assert.equal((await app.inject(`/orders/${res.json().order.id}`)).json().status, "pending");
+  assert.equal(res.statusCode, 202);
+  assert.equal(res.json().status, "pending");
+  assert.deepEqual((await app.inject(`/orders/${res.json().id}`)).json(), res.json());
+  assert.equal(calls, 1, "không được tự gọi lại");
 });
 
 test("payments trả lỗi lạ thì đơn giữ pending", async (t) => {

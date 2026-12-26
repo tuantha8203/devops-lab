@@ -154,7 +154,7 @@ Có `OTEL_EXPORTER_OTLP_ENDPOINT` thì service gửi số liệu và trace về 
 | `PORT` | `8080` | cổng nghe |
 | `DB_POOL_MAX` | `10` | số kết nối tối đa tới database, chưa tính 1 kết nối riêng cho health check |
 | `PAYMENTS_URL` | `http://localhost:8081` | địa chỉ của `payments` |
-| `PAYMENTS_TIMEOUT_MS` | `10000` | chờ `payments` tối đa bao lâu |
+| `PAYMENTS_TIMEOUT_MS` | `1000` | chờ `payments` tối đa bao lâu. Hết giờ thì trả `202`, đơn ở trạng thái `pending` |
 
 **`payments`**
 
@@ -163,6 +163,17 @@ Có `OTEL_EXPORTER_OTLP_ENDPOINT` thì service gửi số liệu và trace về 
 | `PORT` | `8081` | cổng nghe |
 | `PARTNER_DELAY_MS` | `0` | đối tác chậm bao nhiêu mili giây |
 | `PARTNER_ERROR_RATE` | `0` | tỉ lệ đối tác báo lỗi, từ `0` tới `1` |
+
+## Đo hiệu năng
+
+[`loadtest/orders.js`](loadtest/orders.js) gửi đều 5 request tạo đơn mỗi giây trong 1 phút vào prod, rồi in p50, p95, p99. Chạy bằng Docker, không cần cài k6:
+
+```bash
+docker run --rm --network host --add-host shop.localhost:127.0.0.1 \
+  -v "$PWD/loadtest:/loadtest:ro" grafana/k6:2.4.0 run /loadtest/orders.js
+```
+
+Muốn đo bản local thì thêm `-e BASE_URL=http://localhost:8080` ngay sau `run`. Kết quả các lần giả lập sự cố nằm ở [docs/ghi-chu/su-co.md](docs/ghi-chu/su-co.md).
 
 ## Kế hoạch
 

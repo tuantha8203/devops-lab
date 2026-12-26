@@ -10,7 +10,7 @@ x-orders: &orders
     DATABASE_URL: postgres://app:${POSTGRES_PASSWORD:?hãy chạy cp .env.example .env}@db:5432/app
     RECEIPT_SECRET: ${RECEIPT_SECRET:?hãy chạy cp .env.example .env}
     PAYMENTS_URL: http://payments:8081
-    PAYMENTS_TIMEOUT_MS: ${PAYMENTS_TIMEOUT_MS:-10000}
+    PAYMENTS_TIMEOUT_MS: ${PAYMENTS_TIMEOUT_MS:-1000}
     LOG_LEVEL: ${LOG_LEVEL:-info}
 
 services:

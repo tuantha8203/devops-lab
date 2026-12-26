@@ -35,7 +35,6 @@ const listOrdersSchema = {
 const PAYMENT_ERRORS = {
   partner_error: { status: 502, message: "Đối tác thanh toán báo lỗi, đơn chưa được thanh toán" },
   payments_unavailable: { status: 503, message: "Không kết nối được dịch vụ thanh toán, đơn chưa được thanh toán" },
-  payments_timeout: { status: 504, message: "Thanh toán quá lâu chưa có kết quả, đơn đang chờ xác nhận" },
   payments_error: { status: 502, message: "Chưa rõ kết quả thanh toán, đơn đang chờ xác nhận" },
 } as const;
 
@@ -148,6 +147,13 @@ export function buildApp(config: Config): FastifyInstance {
       if (result.kind === "charged") {
         request.log.info(log, "đã gọi payments");
         return reply.code(201).send(await db.setStatus(order.id, "paid", result.chargeId));
+      }
+
+      // Hết giờ không có nghĩa là chưa trừ tiền: đối tác có thể vẫn xử lý xong. Nhận đơn, để
+      // pending và trả lời khách ngay. Không tự gọi lại, vì có thể trừ tiền hai lần.
+      if (result.reason === "payments_timeout") {
+        request.log.warn(log, "đã gọi payments");
+        return reply.code(202).send(order);
       }
 
       request.log.error(log, "đã gọi payments");

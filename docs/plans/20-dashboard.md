@@ -6,8 +6,8 @@
 
 ## Làm gì
 
-- [ ] Làm hai hàng theo bảng ở dưới
-- [ ] Lưu dashboard thành file trong Git
+- [x] Làm hai hàng theo bảng ở dưới
+- [x] Lưu dashboard thành file trong Git
 
 ## Dashboard có gì
 
@@ -36,9 +36,9 @@ Cách đọc: xem hàng 1 trước để biết có vấn đề không, rồi xe
 
 ## Xong khi
 
-- [ ] Gửi request thì cả bốn golden signals đều có số
-- [ ] Đặt `PARTNER_ERROR_RATE=0.5` thì thấy tỉ lệ lỗi tăng
-- [ ] Xóa pod Grafana, dashboard vẫn còn
+- [x] Gửi request thì cả bốn golden signals đều có số
+- [x] Đặt `PARTNER_ERROR_RATE=0.5` thì thấy tỉ lệ lỗi tăng
+- [x] Xóa pod Grafana, dashboard vẫn còn
 
 **Commit:** `feat: thêm dashboard golden signals và USE`
 

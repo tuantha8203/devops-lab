@@ -166,4 +166,4 @@ Có `OTEL_EXPORTER_OTLP_ENDPOINT` thì service gửi số liệu và trace về 
 
 ## Kế hoạch
 
-Dự án làm theo 25 plan nhỏ, xem [docs/plans](docs/plans/README.md).
+Dự án làm theo 24 plan nhỏ, xem [docs/plans](docs/plans/README.md).

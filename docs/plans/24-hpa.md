@@ -1,4 +1,4 @@
-# Plan 25 · Tăng tải và HPA
+# Plan 24 · Tăng tải và HPA
 
 **Phần 9. Hiệu năng: giả lập, đo, tìm, sửa**
 
@@ -28,4 +28,4 @@ template HPA trong chart ở repo `devops-lab-gitops`, `loadtest/ramp.js`, `docs
 
 ---
 
-← [Plan 24](24-cpu.md) · [Mục lục](README.md)
+← [Plan 23](23-cpu.md) · [Mục lục](README.md)

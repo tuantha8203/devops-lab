@@ -1,4 +1,4 @@
-# Plan 24 · Sự cố 3: hết CPU
+# Plan 23 · Sự cố 3: hết CPU
 
 **Phần 9. Hiệu năng: giả lập, đo, tìm, sửa**
 
@@ -42,4 +42,4 @@
 
 ---
 
-← [Plan 23](23-missing-index.md) · [Mục lục](README.md) · [Plan 25](25-hpa.md) →
+← [Plan 22](22-missing-index.md) · [Mục lục](README.md) · [Plan 24](24-hpa.md) →

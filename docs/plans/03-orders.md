@@ -20,9 +20,9 @@
 
 | Chỗ | Cài thế nào | Sửa ở |
 | --- | --- | --- |
-| Gọi `payments` | timeout đọc từ `PAYMENTS_TIMEOUT_MS`, để dài 10 giây | Plan 22 |
-| `GET /orders?customer_id=...` | cột `customer_id` không có index | Plan 23 |
-| `GET /orders/:id/receipt` | tính toán nặng, chạy đồng bộ ở mỗi request | Plan 24 |
+| Gọi `payments` | timeout đọc từ `PAYMENTS_TIMEOUT_MS`, để dài 10 giây | Plan 21 |
+| `GET /orders?customer_id=...` | cột `customer_id` không có index | Plan 22 |
+| `GET /orders/:id/receipt` | tính toán nặng, chạy đồng bộ ở mỗi request | Plan 23 |
 
 ## File tạo hoặc sửa
 

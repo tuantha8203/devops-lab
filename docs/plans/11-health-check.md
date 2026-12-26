@@ -7,7 +7,7 @@
 ## Làm gì
 
 - [x] Thêm đủ ba probe cho `orders` và `payments`
-- [x] Đặt requests và limits cho CPU, bộ nhớ. Plan 24 và 25 cần chỗ này
+- [x] Đặt requests và limits cho CPU, bộ nhớ. Plan 23 và 24 cần chỗ này
 - [x] Thêm `preStop` chờ vài giây để rolling update không rơi request
 - [x] Làm lần lượt 4 thử nghiệm ở dưới, vừa làm vừa mở `kubectl get pods -w`
 - [x] Ghi lại kết quả thấy được

@@ -36,7 +36,7 @@ export function loadConfig(env: Env = process.env): Config {
     databaseUrl: readRequired(env, "DATABASE_URL"),
     dbPoolMax: readInteger(env, "DB_POOL_MAX", 10, 1, 100),
     paymentsUrl: env.PAYMENTS_URL ?? "http://localhost:8081",
-    // Cố tình để dài: plan 22 dùng chỗ này để tập xử lý dịch vụ ngoài bị chậm.
+    // Cố tình để dài: plan 21 dùng chỗ này để tập xử lý dịch vụ ngoài bị chậm.
     paymentsTimeoutMs: readInteger(env, "PAYMENTS_TIMEOUT_MS", 10_000, 1, 60_000),
     receiptSecret: readRequired(env, "RECEIPT_SECRET"),
   };

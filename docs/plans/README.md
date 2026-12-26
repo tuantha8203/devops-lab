@@ -1,6 +1,6 @@
 # DevOps Lab – Mục lục plan
 
-Dự án học luồng DevOps chính, từ lúc viết code tới lúc chạy trên prod, rồi giả lập sự cố và tìm ra nguyên nhân. Có 25 plan, làm lần lượt từ trên xuống. Mỗi plan kết thúc bằng một commit và một cách kiểm tra được.
+Dự án học luồng DevOps chính, từ lúc viết code tới lúc chạy trên prod, rồi giả lập sự cố và tìm ra nguyên nhân. Có 24 plan, làm lần lượt từ trên xuống. Mỗi plan kết thúc bằng một commit và một cách kiểm tra được.
 
 ## App
 
@@ -34,7 +34,7 @@ App viết bằng Node.js + TypeScript và cố tình nhỏ, vì phần cần h�
 merge code → GitHub Actions: test, build → image lên GHCR → pull request ở repo cấu hình
            → bạn merge → Argo CD đồng bộ vào prod
            → app lấy secret từ Vault, gửi metrics, log, trace về Grafana
-           → có sự cố thì alert báo, nhìn dashboard và trace để tìm nguyên nhân
+           → có sự cố thì nhìn dashboard và trace để tìm nguyên nhân
 ```
 
 ## Danh sách plan
@@ -100,16 +100,15 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 | ✅ | [18. Log: Elasticsearch](18-logs.md) | Tìm log của mọi pod ở một chỗ, kể cả pod đã chết. |
 | ✅ | [19. Tracing: Jaeger](19-tracing.md) | Nhìn một request thấy ngay thời gian nằm ở `orders`, `payments` hay database. |
 | ✅ | [20. Dashboard: four golden signals và USE](20-dashboard.md) | Một màn hình trả lời được: user có ổn không, và nếu không thì do tài nguyên nào. |
-| ☐ | [21. Alert](21-alert.md) | Được báo khi user bị ảnh hưởng, không báo khi chỉ có CPU cao. |
 
 ### Phần 9. Hiệu năng: giả lập, đo, tìm, sửa
 
 | Xong | Plan | Kết quả |
 | --- | --- | --- |
-| ☐ | [22. Sự cố 1: dịch vụ ngoài bị chậm](22-slow-partner.md) | Từ một request chậm, chỉ ra được là do đối tác, rồi sửa để user không phải chờ. |
-| ☐ | [23. Sự cố 2: database thiếu index](23-missing-index.md) | Từ một request chậm, chỉ ra được câu truy vấn gây chậm, rồi sửa bằng index. |
-| ☐ | [24. Sự cố 3: hết CPU](24-cpu.md) | Từ một request chậm, chỉ ra được đoạn code tốn CPU, rồi sửa. |
-| ☐ | [25. Tăng tải và HPA](25-hpa.md) | Tải tăng thì tự thêm pod, tải giảm thì tự bớt, và nhìn thấy việc đó trên dashboard. |
+| ☐ | [21. Sự cố 1: dịch vụ ngoài bị chậm](21-slow-partner.md) | Từ một request chậm, chỉ ra được là do đối tác, rồi sửa để user không phải chờ. |
+| ☐ | [22. Sự cố 2: database thiếu index](22-missing-index.md) | Từ một request chậm, chỉ ra được câu truy vấn gây chậm, rồi sửa bằng index. |
+| ☐ | [23. Sự cố 3: hết CPU](23-cpu.md) | Từ một request chậm, chỉ ra được đoạn code tốn CPU, rồi sửa. |
+| ☐ | [24. Tăng tải và HPA](24-hpa.md) | Tải tăng thì tự thêm pod, tải giảm thì tự bớt, và nhìn thấy việc đó trên dashboard. |
 
 ## Lưu ý về RAM
 
@@ -118,6 +117,6 @@ Máy có 14 GB. Từ phần 8, cluster chạy thêm Elasticsearch, Jaeger, Prome
 ## Không làm trong dự án này
 
 - **Bảo mật nâng cao:** RBAC, NetworkPolicy, SBOM, ký image, quét lỗ hổng, thay secret định kỳ.
-- **Vận hành:** on-call, postmortem, chaos engineering, xử lý sự cố bảo mật.
+- **Vận hành:** alert, on-call, postmortem, chaos engineering, xử lý sự cố bảo mật.
 - **Triển khai:** Ansible, blue-green, canary, feature flag, platform engineering.
 - **Hiệu năng chuyên sâu:** stress test, soak test, flame graph, memory profile.

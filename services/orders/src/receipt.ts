@@ -10,7 +10,7 @@ export interface Receipt {
 }
 
 // Cố tình viết chậm: khóa ký luôn giống nhau nhưng lại được tính lại ở mỗi request,
-// bằng hàm đồng bộ nên chặn cả những request khác. Plan 24 dùng chỗ này để tập tìm
+// bằng hàm đồng bộ nên chặn cả những request khác. Plan 23 dùng chỗ này để tập tìm
 // đoạn code tốn CPU.
 function deriveSigningKey(secret: string): Buffer {
   return pbkdf2Sync(secret, "receipt-signing-key", 200_000, 32, "sha512");

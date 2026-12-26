@@ -99,7 +99,7 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 | ✅ | [17. Metrics: OpenTelemetry, Prometheus, Grafana](17-metrics.md) | Xem được số request, tỉ lệ lỗi và latency của từng service. |
 | ✅ | [18. Log: Elasticsearch](18-logs.md) | Tìm log của mọi pod ở một chỗ, kể cả pod đã chết. |
 | ✅ | [19. Tracing: Jaeger](19-tracing.md) | Nhìn một request thấy ngay thời gian nằm ở `orders`, `payments` hay database. |
-| ☐ | [20. Dashboard: four golden signals và USE](20-dashboard.md) | Một màn hình trả lời được: user có ổn không, và nếu không thì do tài nguyên nào. |
+| ✅ | [20. Dashboard: four golden signals và USE](20-dashboard.md) | Một màn hình trả lời được: user có ổn không, và nếu không thì do tài nguyên nào. |
 | ☐ | [21. Alert](21-alert.md) | Được báo khi user bị ảnh hưởng, không báo khi chỉ có CPU cao. |
 
 ### Phần 9. Hiệu năng: giả lập, đo, tìm, sửa

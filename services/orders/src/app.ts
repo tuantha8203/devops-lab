@@ -4,6 +4,7 @@ import { Database, DatabaseUnavailableError } from "./db.ts";
 import { createRequestMetrics, observePool } from "./metrics.ts";
 import { charge } from "./payments.ts";
 import { buildReceipt } from "./receipt.ts";
+import { inSpan, nameRequestSpan, traceFields } from "./tracing.ts";
 
 const createOrderSchema = {
   type: "object",
@@ -46,6 +47,7 @@ export function buildApp(config: Config): FastifyInstance {
       messageKey: "msg",
       timestamp: () => `,"time":"${new Date().toISOString()}"`,
       formatters: { level: (label) => ({ level: label }) },
+      mixin: traceFields,
     },
     // Tự ghi một dòng cho mỗi request ở hook onResponse bên dưới.
     logController: new LogController({ disableRequestLogging: true }),
@@ -70,6 +72,10 @@ export function buildApp(config: Config): FastifyInstance {
   app.addHook("onClose", async () => {
     poolMetrics.stop();
     await db.close();
+  });
+
+  app.addHook("onRequest", async (request) => {
+    nameRequestSpan(request.method, request.routeOptions.url);
   });
 
   const recordRequest = createRequestMetrics();
@@ -178,7 +184,7 @@ export function buildApp(config: Config): FastifyInstance {
       if (order.status !== "paid") {
         return reply.code(409).send({ error: "order_not_paid", message: "Đơn chưa thanh toán nên chưa có biên lai" });
       }
-      return buildReceipt(order, config.receiptSecret);
+      return inSpan("receipt.build", () => buildReceipt(order, config.receiptSecret));
     },
   );
 

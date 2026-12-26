@@ -6,11 +6,11 @@
 
 ## Làm gì
 
-- [ ] Tạo khoảng 1 triệu đơn mẫu bằng `npm run seed`
-- [ ] **Giả lập:** gửi đều request `GET /orders?customer_id=...` với nhiều khách khác nhau
-- [ ] **Tìm:** đi theo ba bước ở dưới
-- [ ] **Sửa:** thêm migration tạo index cho `customer_id`, dùng `CREATE INDEX CONCURRENTLY` để không khóa ghi. Lệnh này không chạy được trong transaction
-- [ ] **Đo lại** đúng cách cũ, ghi hai con số cạnh nhau
+- [x] Tạo khoảng 1 triệu đơn mẫu bằng `npm run seed`
+- [x] **Giả lập:** gửi đều request `GET /orders?customer_id=...` với nhiều khách khác nhau
+- [x] **Tìm:** đi theo ba bước ở dưới
+- [x] **Sửa:** thêm migration tạo index cho `customer_id`, dùng `CREATE INDEX CONCURRENTLY` để không khóa ghi. Lệnh này không chạy được trong transaction
+- [x] **Đo lại** đúng cách cũ, ghi hai con số cạnh nhau
 
 ## Cách tìm
 
@@ -28,8 +28,8 @@ Thêm pod `orders` lúc này không giúp gì, vì chỗ nghẽn là database.
 
 ## Xong khi
 
-- [ ] `EXPLAIN ANALYZE` trước là `Seq Scan`, sau là quét bằng index
-- [ ] p95 giảm rõ, thấy được trên dashboard
+- [x] `EXPLAIN ANALYZE` trước là `Seq Scan`, sau là quét bằng index
+- [x] p95 giảm rõ, thấy được trên dashboard
 
 **Commit:** `perf(orders): thêm index cho customer_id`
 

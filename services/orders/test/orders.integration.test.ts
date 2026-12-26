@@ -42,6 +42,13 @@ test("chạy migrate lần hai thì không làm gì thêm", async () => {
   assert.match(await migrate(database!.url), /không có migration mới/);
 });
 
+test("hai migrate chạy cùng lúc trên database trống thì cả hai đều thành công", async (t) => {
+  const empty = await createTestDatabase();
+  t.after(() => empty.drop());
+  const outputs = await Promise.all([migrate(empty.url), migrate(empty.url)]);
+  assert.equal(outputs.filter((o) => o.includes("không có migration mới")).length, 1);
+});
+
 test("tạo đơn thành công, đọc lại đúng đơn đó", async (t) => {
   let received = "";
   const { app, customerId, createOrder } = await startApp(t, (req, res) => {

@@ -106,7 +106,7 @@ Làm xong plan nào thì đổi ☐ thành ✅.
 | Xong | Plan | Kết quả |
 | --- | --- | --- |
 | ✅ | [21. Sự cố 1: dịch vụ ngoài bị chậm](21-slow-partner.md) | Từ một request chậm, chỉ ra được là do đối tác, rồi sửa để user không phải chờ. |
-| ☐ | [22. Sự cố 2: database thiếu index](22-missing-index.md) | Từ một request chậm, chỉ ra được câu truy vấn gây chậm, rồi sửa bằng index. |
+| ✅ | [22. Sự cố 2: database thiếu index](22-missing-index.md) | Từ một request chậm, chỉ ra được câu truy vấn gây chậm, rồi sửa bằng index. |
 | ☐ | [23. Sự cố 3: hết CPU](23-cpu.md) | Từ một request chậm, chỉ ra được đoạn code tốn CPU, rồi sửa. |
 | ☐ | [24. Tăng tải và HPA](24-hpa.md) | Tải tăng thì tự thêm pod, tải giảm thì tự bớt, và nhìn thấy việc đó trên dashboard. |
 

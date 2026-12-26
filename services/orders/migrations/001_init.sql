@@ -8,4 +8,4 @@ CREATE TABLE orders (
   updated_at  timestamptz NOT NULL DEFAULT now()
 );
 
--- Cố tình KHÔNG tạo index cho customer_id: plan 22 dùng chỗ này để tập tìm câu truy vấn chậm.
+-- Index cho customer_id nằm ở 002_orders_customer_id_idx.sql, thêm sau khi đo ở plan 22.

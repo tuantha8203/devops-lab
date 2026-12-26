@@ -1,4 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
+import { setTimeout as sleep } from "node:timers/promises";
 import pg from "pg";
 import { readRequired } from "./config.ts";
 
@@ -15,8 +16,11 @@ const client = new pg.Client({
 
 try {
   await client.connect();
-  // Hai lần migrate chạy cùng lúc thì lần sau phải chờ lần trước.
-  await client.query("SELECT pg_advisory_lock($1)", [LOCK_ID]);
+  // Hai lần migrate chạy cùng lúc thì lần sau phải chờ lần trước. Hỏi lại mỗi nửa giây chứ
+  // không dùng pg_advisory_lock: câu lệnh đứng chờ khóa sẽ deadlock với CREATE INDEX CONCURRENTLY.
+  while (!(await client.query<{ locked: boolean }>("SELECT pg_try_advisory_lock($1) AS locked", [LOCK_ID])).rows[0]!.locked) {
+    await sleep(500);
+  }
   await client.query(
     "CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())",
   );

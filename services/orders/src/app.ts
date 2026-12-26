@@ -3,7 +3,7 @@ import type { Config } from "./config.ts";
 import { Database, DatabaseUnavailableError } from "./db.ts";
 import { createRequestMetrics, observePool } from "./metrics.ts";
 import { charge } from "./payments.ts";
-import { buildReceipt } from "./receipt.ts";
+import { buildReceipt, deriveSigningKey } from "./receipt.ts";
 import { inSpan, nameRequestSpan, traceFields } from "./tracing.ts";
 
 const createOrderSchema = {
@@ -61,6 +61,7 @@ export function buildApp(config: Config): FastifyInstance {
     onIdleError: (err) => app.log.warn({ reason: err.message }, "mất một kết nối database"),
     onUnavailable: () => poolMetrics.connectionFailed(),
   });
+  const signingKey = deriveSigningKey(config.receiptSecret);
   const poolMetrics = observePool(() => db.poolStats());
 
   let closing = false;
@@ -190,7 +191,7 @@ export function buildApp(config: Config): FastifyInstance {
       if (order.status !== "paid") {
         return reply.code(409).send({ error: "order_not_paid", message: "Đơn chưa thanh toán nên chưa có biên lai" });
       }
-      return inSpan("receipt.build", () => buildReceipt(order, config.receiptSecret));
+      return inSpan("receipt.build", () => buildReceipt(order, signingKey));
     },
   );
 

@@ -9,15 +9,13 @@ export interface Receipt {
   signature: string;
 }
 
-// Cố tình viết chậm: khóa ký luôn giống nhau nhưng lại được tính lại ở mỗi request,
-// bằng hàm đồng bộ nên chặn cả những request khác. Plan 23 dùng chỗ này để tập tìm
-// đoạn code tốn CPU.
-function deriveSigningKey(secret: string): Buffer {
+// Rất tốn CPU, và chạy đồng bộ nên chặn mọi request khác. Khóa chỉ phụ thuộc vào secret,
+// nên tính một lần lúc khởi động rồi dùng lại, không gọi trong lúc phục vụ request.
+export function deriveSigningKey(secret: string): Buffer {
   return pbkdf2Sync(secret, "receipt-signing-key", 200_000, 32, "sha512");
 }
 
-export function buildReceipt(order: Order, secret: string): Receipt {
-  const key = deriveSigningKey(secret);
+export function buildReceipt(order: Order, key: Buffer): Receipt {
   const content = `${order.id}|${order.customer_id}|${order.amount}|${order.status}`;
   return {
     order_id: order.id,

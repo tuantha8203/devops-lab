@@ -6,10 +6,10 @@
 
 ## Làm gì
 
-- [ ] **Giả lập:** gửi đều request `GET /orders/:id/receipt`, tăng dần tới khi CPU chạm limit
-- [ ] **Tìm:** đi theo ba bước ở dưới
-- [ ] **Sửa:** bỏ phần tính lại ở mỗi request, chỉ tính một lần rồi dùng lại
-- [ ] **Đo lại** đúng cách cũ, ghi hai con số cạnh nhau
+- [x] **Giả lập:** gửi đều request `GET /orders/:id/receipt`, tăng dần tới khi CPU chạm limit
+- [x] **Tìm:** đi theo ba bước ở dưới
+- [x] **Sửa:** bỏ phần tính lại ở mỗi request, chỉ tính một lần rồi dùng lại
+- [x] **Đo lại** đúng cách cũ, ghi hai con số cạnh nhau
 
 ## Cách tìm
 
@@ -34,9 +34,9 @@
 
 ## Xong khi
 
-- [ ] Có ảnh dashboard lúc CPU chạm limit và bị throttling
-- [ ] Sau khi sửa: cùng mức tải, CPU và p95 đều giảm rõ
-- [ ] Tự điền được bảng so sánh ba sự cố ở dưới mà không nhìn lại
+- [x] Có ảnh dashboard lúc CPU chạm limit và bị throttling
+- [x] Sau khi sửa: cùng mức tải, CPU và p95 đều giảm rõ
+- [x] Tự điền được bảng so sánh ba sự cố ở dưới mà không nhìn lại
 
 **Commit:** `perf(orders): bỏ tính toán lặp lại khi tạo biên lai`
 

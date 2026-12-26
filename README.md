@@ -173,7 +173,7 @@ docker run --rm --network host --add-host shop.localhost:127.0.0.1 \
   -v "$PWD/loadtest:/loadtest:ro" grafana/k6:2.4.0 run /loadtest/orders.js
 ```
 
-[`loadtest/list-orders.js`](loadtest/list-orders.js) thì đo việc xem danh sách đơn, cần tạo dữ liệu mẫu trước.
+[`loadtest/list-orders.js`](loadtest/list-orders.js) thì đo việc xem danh sách đơn, cần tạo dữ liệu mẫu trước. [`loadtest/receipt.js`](loadtest/receipt.js) đo việc tạo biên lai.
 
 Muốn đo bản local thì thêm `-e BASE_URL=http://localhost:8080` ngay sau `run`. Kết quả các lần giả lập sự cố nằm ở [docs/ghi-chu/su-co.md](docs/ghi-chu/su-co.md).
 

@@ -85,3 +85,47 @@ Phần này suy ra từ số liệu ở trên, chưa đo riêng.
 ### Lỗi phát hiện thêm
 
 Hai migration chạy cùng lúc thì deadlock và để lại index hỏng. Lần chạy sau đứng đợi bằng `pg_advisory_lock`, tức là một câu lệnh đang mở, còn `CONCURRENTLY` lại phải chờ các câu lệnh đang mở kết thúc. Đã đổi sang hỏi khóa mỗi nửa giây bằng `pg_try_advisory_lock`, có test kèm theo.
+
+## Sự cố 3: hết CPU
+
+Bài tập ở [plan 23](../plans/23-cpu.md). Tải: [`loadtest/receipt.js`](../../loadtest/receipt.js), tăng dần tới 8 biên lai mỗi giây rồi giữ nguyên, tổng cộng 2 phút. Cùng lúc có 2 request mỗi giây vào `GET /orders/:id`, một route nhẹ. Pod bị giới hạn 0,5 CPU.
+
+| | | p50 | p95 | Lỗi |
+| --- | --- | --- | --- | --- |
+| `GET /orders/:id/receipt` | chưa sửa | 2,98 s | từ 10 s | 33% |
+| | đã sửa | 1,9 ms | 2,5 ms | 0% |
+| `GET /orders/:id` | chưa sửa | 1,35 s | từ 10 s | 29% |
+| | đã sửa | 1,9 ms | 2,7 ms | 0% |
+
+k6 bỏ cuộc sau 10 giây, nên "từ 10 s" nghĩa là thực tế còn lâu hơn. CPU lúc cao điểm giảm từ 100% limit xuống khoảng 3%.
+
+### Tìm nguyên nhân
+
+1. **Dashboard:** latency tăng ở **mọi** route, kể cả route nhẹ. CPU chạm 100% limit và throttling lên 100%. Connection pool cũng đầy, nhưng đó là hậu quả.
+2. **Trace lúc mới bắt đầu chậm:** 258 trong 260 ms nằm ở `receipt.build`, bên trong không gọi ra đâu cả. Câu `SELECT` chưa tới 1 ms.
+3. **Code của span đó:** `pbkdf2Sync` với 200.000 vòng, chạy lại ở mỗi request dù kết quả luôn giống nhau. Node.js chạy JavaScript trên một thread, nên trong lúc tính thì không request nào khác được phục vụ.
+
+![Dashboard: đợt tải đầu là code cũ, đợt sau là code đã sửa](anh/su-co-3-dashboard.png)
+
+![Trace trước khi sửa: receipt.build chiếm gần hết thời gian](anh/su-co-3-truoc.png)
+
+### Sửa
+
+Khóa ký chỉ phụ thuộc vào `RECEIPT_SECRET`, nên tính một lần lúc khởi động rồi dùng lại. Tạo một biên lai trên máy giảm từ 102 ms xuống 0,014 ms, chữ ký giống hệt bản cũ.
+
+### Hai điều dễ nhầm
+
+- **Xem trace lúc đã nghẽn nặng thì tưởng là do database.** Lúc đó span dài nhất là `pg.connect`, 6 tới 7 giây. Database không hề chậm: nó đã trả lời, nhưng `orders` bận tính nên chưa đọc được. CPU của `orders` sát limit là dấu hiệu để phân biệt. Nên xem trace từ lúc mới bắt đầu chậm.
+- **Pod bị khởi động lại giữa chừng, dù code không treo.** Nó bận tới mức không trả lời liveness trong 2 giây, ba lần liền. Khởi động lại không giải quyết được gì, vì tải vẫn còn đó.
+
+## So sánh ba sự cố
+
+| | Dịch vụ ngoài chậm | Thiếu index | Hết CPU |
+| --- | --- | --- | --- |
+| CPU của `orders` | thấp, khoảng 4% | thấp, dưới 10% | chạm 100% limit |
+| Route nào chậm | route gọi đối tác | route dùng câu truy vấn đó | mọi route |
+| Span dài nhất | `partner.charge` | `pg-pool.connect` rồi `SELECT` | `receipt.build` |
+| Thêm pod có giúp không | không | không | có, nhưng sửa code rẻ hơn nhiều |
+| Cách sửa | timeout ngắn, trả `202` | thêm index | tính một lần rồi dùng lại |
+
+Connection pool đầy ở cả sự cố 2 và 3, nên thấy pool đầy thì chưa vội tăng pool: xem CPU của `orders` và của database trước.
